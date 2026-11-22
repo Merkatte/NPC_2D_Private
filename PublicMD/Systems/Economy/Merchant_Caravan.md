@@ -148,7 +148,7 @@ ResourcesChanged는 목록·견적을 갱신하되 기존 선택을 즉시 줄�
 4. `MerchantTradeSite` 배치, `_warehouse`/`_cropCatalog`/`_goldManager`/`_dataManagerSource` 연결
 5. `PointerClickRouter` 배치, `_worldCamera`/`_uiServiceSource`/`_clickableMask` 연결
 6. `ProjectSettings/TagManager.asset`의 **Layer 9가 현재 무명**이다. `MerchantCaravan.prefab` 루트는 `m_Layer: 9`로 저작되어 있으므로, 이 레이어에 이름(예: `Clickable`)을 부여하고 `PointerClickRouter._clickableMask`와 짝을 맞춰야 클릭이 동작한다.
-7. Canvas(Overlay) 아래에 `MerchantPopup.prefab` 인스턴스 배치(비활성 상태로 시작). `_tradeSite` ← 씬의 `MerchantTradeSite`. Carrot(4)/Potato(5) 아이콘은 프리팹 `_itemIcons`에 기본 등록돼 있으며, 새 판매 품목은 해당 배열에 추가한다. `UIManager._popups`에 등록해야 팝업이 실제로 열린다(`PopupType.Merchant`는 기존 값 그대로).
+7. Canvas(Overlay) 아래에 `MerchantPopup.prefab` 인스턴스 배치(비활성 상태로 시작). `_tradeSite` ← 씬의 `MerchantTradeSite`. 당근(4)·감자(5)·밀(11) 아이콘은 프리팹 `_itemIcons`에 기본 등록돼 있으며, 새 판매 품목은 해당 배열에 추가한다. `UIManager._popups`에 등록해야 팝업이 실제로 열린다(`PopupType.Merchant`는 기존 값 그대로).
 8. `EventSystem`/`InputSystemUIInputModule`/Canvas의 `GraphicRaycaster`는 `FarmerTest.unity`에 이미 있음 — 확인만.
 
 `GuardTest.unity`는 아직 배선하지 않았다.

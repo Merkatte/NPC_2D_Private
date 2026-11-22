@@ -22,7 +22,7 @@ FarmWorkSite -> 선택된 definition의 생산 값 소비
 FarmCropPresenter -> 같은 definition의 presentation 값 소비
 ```
 
-stage threshold는 첫 값 0, 마지막 값 1이고 엄격한 오름차순이어야 한다. Carrot과 Potato는 각각 `0 / 0.3333 / 0.6667 / 1`의 네 stage를 사용한다.
+stage threshold는 첫 값 0, 마지막 값 1이고 엄격한 오름차순이어야 한다. 당근·감자·밀은 `0 / 0.3333 / 0.6667 / 1`의 네 stage를 사용한다.
 
 ## 주 소유 스크립트
 
@@ -48,8 +48,8 @@ stage threshold는 첫 값 0, 마지막 값 1이고 엄격한 오름차순이어
 
 ## 에셋과 검증
 
-- `FarmProductionDefinition_Carrot.asset`, `FarmProductionDefinition_Potato.asset`: 네 stage와 공통 crop controller를 참조한다. SeedItemId는 각각 6/7, OutputItemId는 4/5다.
-- `CropCatalog.asset`: Carrot과 Potato definition을 등록한다.
+- `CropCatalog.asset`에는 당근·감자·밀의 `FarmProductionDefinition`이 등록된다. 각 정의는 성장 스프라이트 4장과 공통 crop controller를 참조한다.
+- 밀은 crop ID 3, 씨앗 ID 12, 수확물 ID 11을 사용한다. 성장 요구치 200, 기본 성장량 10, 수확 진행 감소량 25로 표준 효율에서 성장 20회와 수확 8회가 필요하다. 한 번에 2~5개를 수확하며 상단 판매가는 개당 4골드다. 당근·감자의 씨앗 ID는 각각 6·7, 수확물 ID는 4·5다.
 - `FarmSeedSource`는 최초 조회·요청에서 catalog와 item 연결을 검증한다. TestFarmProductionWindow도 표시 전 검증한다. UI 후보는 catalog에 연결되고 재고가 양수인 씨앗만 포함한다.
 
 ## 알려진 제약과 TBD

@@ -9,3 +9,5 @@ id,category,itemName,itemDescription,healthDelta,hungerDelta,thirstDelta,fatigue
 8,Resource,Gold,Common currency,0,0,0,0,0,0,false,false
 9,Resource,Wood,Construction timber,0,0,0,0,0,0,true,true
 10,Resource,Stone,Construction stone,0,0,0,0,0,0,true,true
+11,Resource,Wheat,Freshly harvested wheat,0,0,0,0,0,4,true,true
+12,Seed,Wheat Seed,Seed for planting wheat,0,0,0,0,0,1,true,true

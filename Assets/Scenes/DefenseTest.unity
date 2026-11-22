@@ -52713,6 +52713,8 @@ MonoBehaviour:
     _quantity: 5
   - _itemId: 7
     _quantity: 5
+  - _itemId: 12
+    _quantity: 5
   _npcManager: {fileID: 1748550657}
   _builderCount: 2
   _plots: {fileID: 1943480299}

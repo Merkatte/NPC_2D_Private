@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2d47ab1e0f7407ea6111d2f7fbc9c69, type: 3}
+  m_Name: FarmProductionDefinition_Wheat
+  m_EditorClassIdentifier: Assembly-CSharp::FarmProductionDefinition
+  _cropId: 3
+  _displayName: Wheat
+  _seedItemId: 12
+  _maxProgress: 200
+  _growthPerWork: 10
+  _harvestProgressPerWork: 25
+  _outputItemId: 11
+  _minimumYield: 2
+  _maximumYield: 5
+  _visualController: {fileID: 9100000, guid: a71d576838594db2960df645004c20f8, type: 2}
+  _visualStages:
+  - _normalizedThreshold: 0
+    _sprite: {fileID: -586940431957399252, guid: 3e287e5880715114ab1b2bd8db9567c4, type: 3}
+  - _normalizedThreshold: 0.33333334
+    _sprite: {fileID: 6531331889911983573, guid: 9343d288585436d4a9f517de04039697, type: 3}
+  - _normalizedThreshold: 0.6666667
+    _sprite: {fileID: 1744784240102605472, guid: e3826dd7765de5c43b5413ff73e45809, type: 3}
+  - _normalizedThreshold: 1
+    _sprite: {fileID: 5349836344819890386, guid: 5de3d53b7759fac4a99f0e243d7d465e, type: 3}

@@ -82,6 +82,8 @@ MonoBehaviour:
     _icon: {fileID: 21300000, guid: c4a8f1b290e74d4bb98731e65e1c52af, type: 3}
   - _itemId: 5
     _icon: {fileID: 21300000, guid: 7d239a4c16bf4d5db8a0ec9f24be6173, type: 3}
+  - _itemId: 11
+    _icon: {fileID: 21300000, guid: 62f23645f0601f54b81698b103300153, type: 3}
 --- !u!1 &100002
 GameObject:
   m_ObjectHideFlags: 0

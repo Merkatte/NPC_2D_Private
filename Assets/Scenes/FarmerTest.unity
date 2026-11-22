@@ -12896,6 +12896,8 @@ MonoBehaviour:
     _quantity: 5
   - _itemId: 7
     _quantity: 5
+  - _itemId: 12
+    _quantity: 5
   - _itemId: 8
     _quantity: 0
   _npcManager: {fileID: 1748550657}

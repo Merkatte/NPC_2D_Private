@@ -56,7 +56,7 @@ Harvesting 중 progress가 감소해도 마지막 stage를 유지한다. disable
 
 ## Unity 배선과 검증 도구
 
-- 작물 이미지는 `Assets/Art/Generated/Crops/Carrot`와 `Crops/Potato`에 종류별로 모은다.
+- 작물 이미지는 `Assets/Art/Generated/Crops` 아래 `Carrot`, `Potato`, `Wheat` 폴더에 종류별로 모은다. 밀은 새싹, 잎이 퍼진 포기, 초록 이삭, 황금 이삭 순서로 자란다.
   각 폴더는 기존 묶음/단일 성장 단계 이미지와 `ui-item-*` 아이콘을 포함한다.
   당근 리깅 이미지 `Carrot_Progress0~3.png`는 `Crops/Carrot/Rigged`에 둔다.
   밭 바닥 이미지는 `Assets/Art/Generated/Buildings/Farm/farm-soil-bed.png`에 둔다.
