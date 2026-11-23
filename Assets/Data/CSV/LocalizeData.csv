@@ -70,3 +70,22 @@ Id,Key,ko
 1506,ConstructionNew,신축
 1507,ConstructionUpgrade,증축
 1508,ConstructionCompletion,{0} · {1} 완료
+1601,NurseryTitle,종묘장
+1602,NurseryFarmButton,다음 밭
+1603,NurseryCropButton,다음 작물
+1604,NurseryAssign,적용 · 재개
+1605,NurseryRelease,관리 해제
+1606,NurseryNoFarm,관리할 수 있는 밭이 없습니다.
+1607,NurseryNone,없음
+1608,NurseryFarmLabel,"{0}번 밭 ({1}, {2})"
+1609,NurseryStatus,"선택한 밭　{0}
+재배 중　{1}
+선택한 작물　{2}
+{3}"
+1610,NurserySeedCost,필요한 창고 씨앗 {0}개 · 보유 {1}개
+1611,NurserySeedShortage,창고에 씨앗이 부족합니다.
+1612,NurseryManaged,관리 중　{0} · 다음 작물 {1}
+1613,NurseryUnassigned,관리 중인 밭이 없습니다.
+1614,NurseryResume,수확물 부족으로 중단. 창고 씨앗으로 재개하세요.
+1615,NurseryReserved,다음 작물의 씨앗을 확보했습니다.
+1616,NurseryRepeat,수확 후 같은 작물을 다시 심습니다.

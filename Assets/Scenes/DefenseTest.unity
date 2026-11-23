@@ -6846,6 +6846,7 @@ RectTransform:
   - {fileID: 640302145}
   - {fileID: 2096300001}
   - {fileID: 2096400001}
+  - {fileID: 2096500001}
   m_Father: {fileID: 1153680008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -50045,6 +50046,7 @@ MonoBehaviour:
   - {fileID: 599642030}
   - {fileID: 2096300002}
   - {fileID: 2096400002}
+  - {fileID: 2096500002}
   _hovers:
   - {fileID: 7815464981047457933}
   - {fileID: 2095100004}
@@ -67807,6 +67809,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6a48d7332a4caf96cf4668e086bb10, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MilitaryTrainingPopup
+--- !u!1001 &2096500000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 668758633}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a7b4e04b46ef82f46b89dce6b4205c85, type: 3}
+--- !u!224 &2096500001 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1001, guid: a7b4e04b46ef82f46b89dce6b4205c85, type: 3}
+  m_PrefabInstance: {fileID: 2096500000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2096500002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1002, guid: a7b4e04b46ef82f46b89dce6b4205c85, type: 3}
+  m_PrefabInstance: {fileID: 2096500000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2233fa30fc2e4624aeb9f9319868acfb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SeedNurseryPopup
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

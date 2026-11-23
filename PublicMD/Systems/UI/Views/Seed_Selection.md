@@ -6,7 +6,7 @@
 
 ## 현재 실행 흐름
 
-열기·대상 전환 때 이전 선택을 지우고 목록을 읽는다. 선택은 재고를 변경하지 않고 확인 문구에 씨앗 1개 소비를 표시한다. 확정 전에 선택 ID를 비워 연속 입력을 막고 source가 현재 재고·밭 상태를 다시 검사한다. 성공은 RequestClose로 닫고 실패는 목록과 사유를 갱신한다. 닫기·비활성화에서 source와 선택을 해제하며, 대상이 파괴되거나 비활성화되면 닫는다. 종류만 받는 기존 TryShow overload는 유지하되 seed popup은 유효한 source 없이는 열리지 않는다.
+열기·대상 전환 때 이전 선택을 지우고 목록을 읽는다. 선택은 재고를 변경하지 않고 확인 문구에 작물 정의에 따른 씨앗 소비량를 표시한다. 확정 전에 선택 ID를 비워 연속 입력을 막고 source가 현재 재고·밭 상태를 다시 검사한다. 성공은 RequestClose로 닫고 실패는 목록과 사유를 갱신한다. 닫기·비활성화에서 source와 선택을 해제하며, 대상이 파괴되거나 비활성화되면 닫는다. 종류만 받는 기존 TryShow overload는 유지하되 seed popup은 유효한 source 없이는 열리지 않는다.
 
 ## 주 소유 스크립트
 
@@ -33,7 +33,7 @@
 
 현재 `SeedSelectionPopup.prefab`은 WarmPixel 종이 창을 사용하는 800×700 구성이다. 기존 prefab GUID와 원래 object fileID·씨앗 아이콘·버튼 참조를 보존했다. `_minimumVisibleSlots=0`으로 실제 보유 씨앗만 표시하며, 신규 `SeedSelectionItemSlot.prefab`은 200×145 카드 안에 아이콘·이름·수량을 배치한다. root의 ItemSlotView에 세 표시 참조를 연결하고 Button과 drag handle은 넣지 않는다. 클릭 Button은 기존 RentSlot이 생성한다. 기존 상단·창고 슬롯 prefab은 수정하지 않았다.
 
-가운데 704×350 영역은 ScrollRect·RectMask2D viewport·3열 GridLayoutGroup·세로 PreferredSize ContentSizeFitter·세로 Scrollbar로 구성한다. 카드 간격은 16, grid padding은 8이다. 하단 704×166 영역은 선택 전 안내를 표시하며, 씨앗 선택 시 같은 위치의 ConfirmationPanel이 안내를 덮고 선택 이름·씨앗 1개 소비 문구·심기 확정/취소 버튼을 표시한다. 전체 목록을 덮는 별도 확인 모달은 사용하지 않는다. 기존 source 바인딩·팝업 category·소비와 실패 처리는 유지한다. 프리팹의 저장값·실제 Editor typed reference 로딩과 Play의 화면·클릭·스크롤 확인은 구분한다.
+가운데 704×350 영역은 ScrollRect·RectMask2D viewport·3열 GridLayoutGroup·세로 PreferredSize ContentSizeFitter·세로 Scrollbar로 구성한다. 카드 간격은 16, grid padding은 8이다. 하단 704×166 영역은 선택 전 안내를 표시하며, 씨앗 선택 시 같은 위치의 ConfirmationPanel이 안내를 덮고 선택 이름·작물 정의에 따른 씨앗 소비량 문구·심기 확정/취소 버튼을 표시한다. 전체 목록을 덮는 별도 확인 모달은 사용하지 않는다. 기존 source 바인딩·팝업 category·소비와 실패 처리는 유지한다. 프리팹의 저장값·실제 Editor typed reference 로딩과 Play의 화면·클릭·스크롤 확인은 구분한다.
 
 ## 알려진 제약과 TBD
 

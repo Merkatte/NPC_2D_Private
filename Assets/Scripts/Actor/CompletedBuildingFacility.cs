@@ -15,6 +15,7 @@ public sealed class CompletedBuildingFacility : MonoBehaviour
     [SerializeField] private HousePopupSource _housePopupSource;
     [SerializeField] private MilitaryTrainingFacility _militaryTraining;
     [SerializeField] private bool _isConstructionWorkshop;
+    [SerializeField] private SeedNurseryFacility _seedNursery;
     private BuildingPlot _workshopPlot;
     private DestinationDB _destinations;
     private InteractableManager _interactables;
@@ -23,6 +24,7 @@ public sealed class CompletedBuildingFacility : MonoBehaviour
     public House House => _house;
     public HousePopupSource HousePopupSource => _housePopupSource;
     public Transform Entrance => _entrance;
+    internal bool IsSeedNursery => _seedNursery;
     internal bool IsMilitaryTraining => _militaryTraining;
     internal bool IsConstructionWorkshop => _isConstructionWorkshop;
 
@@ -72,7 +74,7 @@ public sealed class CompletedBuildingFacility : MonoBehaviour
     public BaseInteractionProvider Provider => _provider;
 
     internal bool TryConfigure(BuildingDefinition definition, ResourceManager resources, ItemDataContext items,
-        CropCatalog crops, BoxCollider2D workArea, DefenseBattlefield battlefield, out string reason)
+        CropCatalog crops, BoxCollider2D workArea, DefenseBattlefield battlefield, DestinationDB destinations, out string reason)
     {
         reason = "Facility prefab has missing entrance or required components.";
         if (!_entrance) return false;
@@ -104,6 +106,10 @@ public sealed class CompletedBuildingFacility : MonoBehaviour
             case BuildingType.House:
                 if (!_house || _house.Tier == null || _provider) return false;
                 break;
+            case BuildingType.SeedNursery:
+                if (!_seedNursery || _provider || !destinations || !crops.TryValidate(items, out reason)) return false;
+                _seedNursery.Configure(resources, crops, destinations);
+                break;
             case BuildingType.MilitaryTraining:
                 if (!_militaryTraining || !battlefield || _provider)
                 {
@@ -125,6 +131,7 @@ public sealed class CompletedBuildingFacility : MonoBehaviour
 
     internal bool TryRegister(BuildingType type, DestinationDB destinations, InteractableManager interactables)
     {
+        if (type == BuildingType.SeedNursery) return _seedNursery && _seedNursery.TryGetClickPopup(out _);
         if (type == BuildingType.House) return _house && _house.isActiveAndEnabled;
         if (type == BuildingType.MilitaryTraining) return _militaryTraining && _militaryTraining.TryGetClickPopup(out _);
         if (type == BuildingType.ConstructionWorkshop) return _isConstructionWorkshop && isActiveAndEnabled;

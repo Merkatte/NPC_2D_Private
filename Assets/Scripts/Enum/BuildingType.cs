@@ -9,5 +9,6 @@ public enum BuildingType
     Warehouse,
     House = 7,
     MilitaryTraining = 8,
-    ConstructionWorkshop = 9
+    ConstructionWorkshop = 9,
+    SeedNursery = 10
 }

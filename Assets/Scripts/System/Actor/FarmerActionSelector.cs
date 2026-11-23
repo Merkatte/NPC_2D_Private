@@ -54,8 +54,7 @@ public class FarmerActionSelector : BaseNPCActionSelector
     {
         if (stat == null || stat.IsOnStrike || !component || !_farmingActionCostInfo || !_destinationDB ||
             (_facilityMoveMode == MoveMode.Navigation && (!_navigation || !_navigation.IsReady))) return false;
-        if (!component.Cargo.IsFull && DestinationDecider.TrySelectNearest(_destinationDB, BuildingType.Farm,
-            ActionType.Harvest, component.Position, out _, out _, out _)) return true;
+        if (TryGetHarvestDestination(component, out _, out _)) return true;
         if (!component.Cargo.IsEmpty)
             return DestinationDecider.TrySelectNearest(_destinationDB, BuildingType.Warehouse,
                 ActionType.Deposit, component.Position, out _, out _, out _);
@@ -188,11 +187,7 @@ public class FarmerActionSelector : BaseNPCActionSelector
     {
         queue = null;
 
-        if (component.Cargo.IsFull)
-            return false;
-
-        if (!DestinationDecider.TrySelectNearest(_destinationDB, BuildingType.Farm, ActionType.Harvest, component.Position,
-            out _, out var provider, out Vector3 farmPos))
+        if (!TryGetHarvestDestination(component, out var provider, out Vector3 farmPos))
             return false;
 
         if (!provider.TryGetActionPosition(ActionType.Harvest, farmPos, out Vector3 workPos))
@@ -211,6 +206,18 @@ public class FarmerActionSelector : BaseNPCActionSelector
 
         queue = new Queue<IAction>(rented);
         return true;
+    }
+
+    private bool TryGetHarvestDestination(NPCComponent component, out IInteractionProvider provider, out Vector3 farmPos)
+    {
+        provider = null;
+        farmPos = default;
+        ICarriedInventory cargo = component.Cargo;
+        if (cargo.IsFull || !DestinationDecider.TrySelectNearest(_destinationDB, BuildingType.Farm,
+            ActionType.Harvest, component.Position, out _, out provider, out farmPos)) return false;
+        // Deposit a partly filled stack before going to harvest a different output.
+        return cargo.IsEmpty || !(provider is FarmWorkSite farm) ||
+            (farm.CurrentDefinition && cargo.GetQuantity(farm.CurrentDefinition.OutputItemId) > 0);
     }
 
     private bool TryBuildDepositQueue(NPCComponent component, NPCStat stat, out Queue<IAction> queue)

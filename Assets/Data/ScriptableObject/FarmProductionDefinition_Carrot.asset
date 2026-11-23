@@ -15,6 +15,8 @@ MonoBehaviour:
   _cropId: 1
   _displayName: Carrot
   _seedItemId: 6
+  _seedsPerPlant: 1
+  _producePerSeed: 1
   _maxProgress: 100
   _growthPerWork: 10
   _harvestProgressPerWork: 10

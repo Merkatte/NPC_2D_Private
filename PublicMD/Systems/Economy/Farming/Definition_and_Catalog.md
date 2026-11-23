@@ -44,6 +44,7 @@ stage threshold는 첫 값 0, 마지막 값 1이고 엄격한 오름차순이어
 - production과 presentation reference는 하나의 crop definition을 source of truth로 사용한다.
 - first threshold는 0, last threshold는 1이며 모든 stage sprite가 존재해야 한다.
 - catalog는 구조 검증과 ItemDataContext seed/output item 검증을 함께 수행한다. `TryGetDefinitionBySeedItemId`로 씨앗에서 작물을 조회하며 표시 이름이나 ID 산술로 추측하지 않는다.
+- `SeedsPerPlant`는 수동·자동 파종 1회에 드는 씨앗 수이고 `ProducePerSeed`는 씨앗 하나를 만들 같은 작물 수확물 수다. 둘 다 기본 1이며 곱은 int 범위 안의 양수다.
 - 공유 definition은 runtime에서 mutation하지 않는다.
 
 ## 에셋과 검증

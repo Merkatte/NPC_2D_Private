@@ -132,6 +132,7 @@ public sealed class SeedSelectionPopup : PopBase
 
         if (!_source || !_source.IsAvailable || !HasConfiguration())
         {
+            ClearSelection();
             ShowEmptyState("씨앗 재고를 불러올 수 없습니다.");
             HideSlots();
             return;
@@ -174,6 +175,9 @@ public sealed class SeedSelectionPopup : PopBase
             ShowEmptyState("보유한 씨앗이 없습니다.");
         else
             _emptyStateText.gameObject.SetActive(false);
+
+        if (_selectedSeedId >= 0)
+            RefreshConfirmation();
     }
 
     private ItemSlotView RentSlot(int index)
@@ -206,19 +210,26 @@ public sealed class SeedSelectionPopup : PopBase
 
     private void SelectSeed(int itemId)
     {
-        if (!_source || !_source.CanPlant
-            || !_source.TryGetSeedInfo(itemId, out ItemInfo seed, out int quantity) || quantity <= 0)
+        _selectedSeedId = itemId;
+        RefreshConfirmation();
+    }
+
+    private void RefreshConfirmation()
+    {
+        if (!_source || !_source.TryGetSeedInfo(_selectedSeedId, out ItemInfo seed, out int quantity))
         {
             ClearSelection();
-            RefreshSlots();
             return;
         }
 
-        _selectedSeedId = itemId;
-        _confirmationText.text = "이 씨앗을 심을까요? (씨앗 1개 소비)";
+        int cost = _source.GetPlantingCost(_selectedSeedId);
+        bool canPlant = _source.CanPlant;
+        _confirmationText.text = canPlant
+            ? $"씨앗 {cost}개 필요 · 보유 {quantity}개"
+            : "지금은 이 밭에 심을 수 없습니다.";
         _selectedSeedText.text = seed.ItemName;
         _confirmationPanel.SetActive(true);
-        _plantButton.interactable = true;
+        _plantButton.interactable = canPlant && cost > 0 && quantity >= cost;
     }
 
     private void PlantSelectedSeed()

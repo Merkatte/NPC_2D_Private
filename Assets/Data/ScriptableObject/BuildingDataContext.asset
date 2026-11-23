@@ -50,3 +50,6 @@ MonoBehaviour:
   - _buildingId: 11
     _prefab: {fileID: 7157116538198339720, guid: 77821a8d19d3346439a2862971d4520f, type: 3}
     _icon: {fileID: 21300000, guid: 9ed9b19b2d387be4ca8558dc16978070, type: 3}
+  - _buildingId: 12
+    _prefab: {fileID: 7157116538198339720, guid: 4772a6863d6a3ad408dddf38dd9a046d, type: 3}
+    _icon: {fileID: 21300000, guid: 9615b526443d93843b3b9a63c3e46ff8, type: 3}

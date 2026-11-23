@@ -8,6 +8,10 @@ public class FarmProductionDefinition : ScriptableObject
     [SerializeField] private string _displayName;
     [SerializeField] private int _seedItemId = -1;
 
+    [Header("Planting")]
+    [SerializeField, Min(1)] private int _seedsPerPlant = 1;
+    [SerializeField, Min(1)] private int _producePerSeed = 1;
+
     [Header("Gauge")]
     [SerializeField] private float _maxProgress = 100f;
     [SerializeField] private float _growthPerWork = 10f;
@@ -25,6 +29,9 @@ public class FarmProductionDefinition : ScriptableObject
     public int CropId => _cropId;
     public string DisplayName => _displayName;
     public int SeedItemId => _seedItemId;
+    public int SeedsPerPlant => _seedsPerPlant;
+    public int ProducePerSeed => _producePerSeed;
+    public int ProducePerPlant => _seedsPerPlant * _producePerSeed;
     public float MaxProgress => _maxProgress;
     public float GrowthPerWork => _growthPerWork;
     public float HarvestProgressPerWork => _harvestProgressPerWork;
@@ -37,6 +44,7 @@ public class FarmProductionDefinition : ScriptableObject
     public bool IsValid => _cropId >= 0 && _seedItemId >= 0 && !string.IsNullOrWhiteSpace(_displayName)
         && _maxProgress > 0f && _growthPerWork > 0f && _harvestProgressPerWork > 0f
         && _outputItemId >= 0 && _minimumYield >= 1 && _maximumYield >= _minimumYield
+        && _seedsPerPlant > 0 && _producePerSeed > 0 && (long)_seedsPerPlant * _producePerSeed <= int.MaxValue
         && HasValidPresentation();
 
     public bool TryGetVisualStage(int index, out CropVisualStage stage)
@@ -75,6 +83,9 @@ public class FarmProductionDefinition : ScriptableObject
         _maxProgress = Mathf.Max(0.01f, _maxProgress);
         _growthPerWork = Mathf.Max(0.01f, _growthPerWork);
         _harvestProgressPerWork = Mathf.Max(0.01f, _harvestProgressPerWork);
+
+        _seedsPerPlant = Mathf.Max(1, _seedsPerPlant);
+        _producePerSeed = Mathf.Clamp(_producePerSeed, 1, int.MaxValue / _seedsPerPlant);
 
         _minimumYield = Mathf.Max(1, _minimumYield);
         _maximumYield = Mathf.Max(_minimumYield, _maximumYield);

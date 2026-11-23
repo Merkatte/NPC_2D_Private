@@ -35,7 +35,8 @@ public sealed class BuildingPlot : BaseInteractionProvider, IClickPopupSource
     public bool ClearDestroyedFacility(CompletedBuildingFacility facility)
     {
         if (State != BuildingPlotState.Rubble || CompletedFacility != facility) return false;
-        bool clearedSingleton = HasSingleton(BuildingType.MilitaryTraining) || HasSingleton(BuildingType.ConstructionWorkshop);
+        bool clearedSingleton = HasSingleton(BuildingType.MilitaryTraining) || HasSingleton(BuildingType.ConstructionWorkshop)
+            || HasSingleton(BuildingType.SeedNursery);
         CompletedFacility = null; _initialFacility = null; _construction = null;
         State = BuildingPlotState.Empty;
         PublishLifecycle();
@@ -51,11 +52,18 @@ public sealed class BuildingPlot : BaseInteractionProvider, IClickPopupSource
         if (!IsSingletonType(type)) return false;
         if (_startingType == type || Definition?.BuildingType == type) return true;
         CompletedBuildingFacility facility = CompletedFacility ? CompletedFacility : _initialFacility;
-        return facility && (type == BuildingType.MilitaryTraining ? facility.IsMilitaryTraining : facility.IsConstructionWorkshop);
+        if (!facility) return false;
+        switch (type)
+        {
+            case BuildingType.MilitaryTraining: return facility.IsMilitaryTraining;
+            case BuildingType.ConstructionWorkshop: return facility.IsConstructionWorkshop;
+            case BuildingType.SeedNursery: return facility.IsSeedNursery;
+            default: return false;
+        }
     }
 
     private static bool IsSingletonType(BuildingType type)
-        => type == BuildingType.MilitaryTraining || type == BuildingType.ConstructionWorkshop;
+        => type == BuildingType.MilitaryTraining || type == BuildingType.ConstructionWorkshop || type == BuildingType.SeedNursery;
 
     internal bool IsOperationalWorkshop => isActiveAndEnabled && State == BuildingPlotState.Completed
         && CompletedFacility && CompletedFacility.IsConstructionWorkshop && CompletedFacility.isActiveAndEnabled;

@@ -16,7 +16,7 @@ role 판단 결과를 실행 순서가 있는 `Queue<IAction>`으로 원자적�
 ```text
 FarmerActionSelector.RequestNewActionQueue
   -> DestinationDecider.HasCriticalNeed 이면 아래 물류 분기를 건너뛴다
-  -> 봇짐에 여유가 있고 Farm이 Harvest 가능: Move + Harvest 1회
+  -> 봇짐에 여유가 있고 가까운 성숙 밭의 품목을 실을 수 있음: Move + Harvest 1회
   -> 봇짐이 비어 있지 않음: Move + Deposit (Warehouse)
      -> 사용 가능한 창고 provider가 없거나 공유 용량이 가득 차면 Idle로 대기
   -> 그 외: DestinationDecider.Decide
@@ -26,7 +26,7 @@ FarmerActionSelector.RequestNewActionQueue
   -> 모든 action Init 완료 후 queue 반환
 ```
 
-Farmer는 태업이면 업무 provider 조회 전에 공통 생활/배회 queue로 전환한다. 태업이 아닐 때 우선순위는 긴급 욕구 > Harvest(봇짐에 여유가 있을 때만) > Deposit(봇짐이 있을 때만) > 기존 decider 결과다. Harvest를 selector 단계에서 `!Cargo.IsFull`로 먼저 게이트하기 때문에 창고가 없거나 봇짐이 가득 차도 매 프레임 replan이 반복되지 않는다.
+Farmer는 태업이면 업무 provider 조회 전에 공통 생활/배회 queue로 전환한다. 태업이 아닐 때 우선순위는 긴급 욕구 > Harvest(봇짐에 여유가 있을 때만) > Deposit(봇짐이 있을 때만) > 기존 decider 결과다. Harvest를 selector 단계에서 빈 공간과 수확 품목 호환 여부로 먼저 게이트하기 때문에 창고가 없거나 봇짐이 가득 차도 매 프레임 replan이 반복되지 않는다.
 
 Harvest는 queue당 1회만 대여한다. 봇짐 용량 경계는 시도할 때마다 재판단으로 처리되므로 미리 여러 개를 대여할 이득이 없다.
 

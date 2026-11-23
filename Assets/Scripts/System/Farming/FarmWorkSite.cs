@@ -5,7 +5,49 @@ using UnityEngine.Serialization;
 public class FarmWorkSite : BaseInteractionProvider, IHoverInfoSource
 {
     private const int WorkPositionRandomResolution = 10000;
-    private const int SeedsPerCycle = 1;
+    private SeedNurseryFacility _nursery;
+    private ResourceManager _returnWarehouse;
+    private int _retainedProduce;
+    private long _returnedProduce;
+    private bool _finishingShort;
+
+    internal bool CanManageWith(SeedNurseryFacility nursery) => !_nursery || _nursery == nursery;
+
+    internal void BeginNurseryPlan(SeedNurseryFacility nursery, ResourceManager warehouse, FarmProductionDefinition crop)
+    {
+        _nursery = nursery;
+        _returnWarehouse = warehouse;
+        if (!HasCrop) SetCrop(crop);
+        PublishState();
+    }
+
+    internal void EndNurseryPlan(SeedNurseryFacility nursery)
+    {
+        if (_nursery != nursery) return;
+        _nursery = null;
+        ReturnRetainedProduce();
+    }
+
+    private void ReturnRetainedProduce()
+    {
+        _returnedProduce += _retainedProduce;
+        _retainedProduce = 0;
+    }
+
+    private void OnDisable()
+    {
+        if (_nursery) _nursery.RemoveField(this);
+        // Destruction removes the field from farmer routing. Preserve separated sale stock
+        // even if ordinary warehouse intake is full.
+        if (_returnedProduce > 0 && _returnWarehouse && _currentDefinition)
+        {
+            int quantity = (int)Math.Min(int.MaxValue, _returnedProduce);
+            if (_returnWarehouse.TryRefund(new System.Collections.Generic.Dictionary<int, int>
+                { { _currentDefinition.OutputItemId, quantity } }))
+                _returnedProduce -= quantity;
+        }
+    }
+
 
     [FormerlySerializedAs("_definition")]
     [SerializeField] private FarmProductionDefinition _startingDefinition;
@@ -34,7 +76,7 @@ public class FarmWorkSite : BaseInteractionProvider, IHoverInfoSource
 
     public FarmProductionDefinition CurrentDefinition => _currentDefinition;
     public bool HasCrop => _currentDefinition;
-    public bool CanSelectCrop => !HasCrop;
+    public bool CanSelectCrop => !HasCrop && !_nursery;
 
     public FarmWorkPhase Phase => _phase;
     public float CurrentProgress => _currentProgress;
@@ -93,7 +135,7 @@ public class FarmWorkSite : BaseInteractionProvider, IHoverInfoSource
         result = SeedPlantResult.NotEnoughSeeds;
         using (warehouse.DeferNotifications())
         {
-            if (!warehouse.TrySpend(new System.Collections.Generic.Dictionary<int, int> { { definition.SeedItemId, SeedsPerCycle } }))
+            if (!warehouse.TrySpend(new System.Collections.Generic.Dictionary<int, int> { { definition.SeedItemId, definition.SeedsPerPlant } }))
                 return false;
 
             SetCrop(definition);
@@ -112,6 +154,7 @@ public class FarmWorkSite : BaseInteractionProvider, IHoverInfoSource
 
     private void SetCrop(FarmProductionDefinition definition)
     {
+        _finishingShort = false;
         _currentDefinition = definition;
         _phase = FarmWorkPhase.Growing;
         _currentProgress = 0f;
@@ -342,55 +385,52 @@ public class FarmWorkSite : BaseInteractionProvider, IHoverInfoSource
             return false;
         }
 
-        if (_pendingYield < 0)
-        {
-            _pendingYield = _randomSource.NextInclusive(_currentDefinition.MinimumYield, _currentDefinition.MaximumYield);
-            Debug.Log($"FarmWorkSite '{name}': rolled harvest yield {_pendingYield}.", this);
-        }
-
-        FarmProductionDefinition harvestedDefinition = _currentDefinition;
-        int outputItemId = harvestedDefinition.OutputItemId;
-        float maxProgress = harvestedDefinition.MaxProgress;
-
-        bool accepted = destination.TryAdd(outputItemId, _pendingYield, out int acceptedQuantity);
-
-        // Nothing moved (cargo already full, or holding a different item type) — a pure no-op.
-        // No internal state changed; the caller should RequestReplan, not Fail.
-        if (!accepted || acceptedQuantity <= 0)
+        FarmProductionDefinition crop = _currentDefinition;
+        int itemId = crop.OutputItemId;
+        if (destination.IsFull || (!destination.IsEmpty && destination.GetQuantity(itemId) == 0))
             return false;
 
-        _pendingYield -= acceptedQuantity;
-        contribution = acceptedQuantity;
+        if (_pendingYield < 0)
+            _pendingYield = _randomSource.NextInclusive(crop.MinimumYield, crop.MaximumYield);
 
-        // Any accepted quantity is a real, successful work outcome. Progress only moves once the
-        // full pending yield has left the farm — this preserves the roll-once invariant (no
-        // re-roll on a later attempt) while still letting a partial carry count as success.
-        if (_pendingYield > 0)
+        // Withhold once across every roll, farmer and cargo retry in this crop cycle.
+        bool repeat = _nursery && _nursery.NextCrop == crop && !_nursery.HasReservedSeeds && !_finishingShort;
+        if (repeat)
         {
-            Debug.Log(
-                $"FarmWorkSite '{name}': cargo accepted {acceptedQuantity}, {_pendingYield} left to collect.",
-                this);
-            return true;
+            int retained = Mathf.Min(_pendingYield, crop.ProducePerPlant - _retainedProduce);
+            _retainedProduce += retained;
+            _pendingYield -= retained;
+            contribution = retained;
         }
+
+        float nextProgress = Mathf.Max(0f, _currentProgress - crop.HarvestProgressPerWork * workerEfficiency);
+        if (repeat && nextProgress <= 0f && _retainedProduce < crop.ProducePerPlant)
+        {
+            _finishingShort = true;
+            ReturnRetainedProduce();
+        }
+
+        // Returned stock was already credited to its harvesting farmer. Only new yield
+        // adds profession contribution. A partial delivery leaves the roll and cycle open.
+        int deliveredReturn = 0;
+        if (_returnedProduce > 0 && destination.TryAdd(itemId, (int)Math.Min(int.MaxValue, _returnedProduce), out deliveredReturn))
+            _returnedProduce -= deliveredReturn;
+        if (_pendingYield > 0 && destination.TryAdd(itemId, _pendingYield, out int accepted))
+        {
+            _pendingYield -= accepted;
+            contribution += accepted;
+        }
+        if (contribution == 0f && deliveredReturn == 0) return false;
+        if (_pendingYield > 0 || _returnedProduce > 0) return true;
 
         _pendingYield = -1;
-
-        float previousProgress = _currentProgress;
-        float delta = harvestedDefinition.HarvestProgressPerWork * workerEfficiency;
-        _currentProgress = Mathf.Max(0f, _currentProgress - delta);
-        float normalizedProgress = maxProgress <= 0f ? 0f : Mathf.Clamp01(_currentProgress / maxProgress);
-
+        _currentProgress = _finishingShort ? 0f : nextProgress;
         if (_currentProgress <= 0f)
         {
-            _phase = FarmWorkPhase.Growing;
-            _currentDefinition = null;
+            FarmProductionDefinition next = _nursery ? _nursery.ConsumeNextPlanting(this, _retainedProduce) : null;
+            _retainedProduce = 0;
+            SetCrop(next);
         }
-
-        Debug.Log(
-            $"FarmWorkSite '{name}': harvest gauge {previousProgress:F1} -> {_currentProgress:F1} / {maxProgress:F1} " +
-            $"({normalizedProgress:P0}), stored item {outputItemId} x{acceptedQuantity}, phase={_phase}, hasCrop={HasCrop}.",
-            this);
-
         return true;
     }
 

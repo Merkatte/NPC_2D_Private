@@ -9,4 +9,5 @@ public enum PopupType
     House = 6,
     NPCProfession = 7,
     MilitaryTraining = 8,
+    SeedNursery = 9,
 }

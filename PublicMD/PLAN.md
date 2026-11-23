@@ -12,6 +12,10 @@
 
 ## 0. 계획 원칙
 
+### 종묘장 초기 건립 — 2026-11-23 구현 완료
+
+[종묘장 계획](Archive/Plans/Seed_Nursery_Implementation_Plan.md)에 따라 DefenseTest에 농부 전용 건물을 건립해 밭 한 곳의 반복 재배를 관리한다.
+
 ### 승인된 군사훈련소 1차 — 2026-11-19
 
 [군사훈련소 구현 계획](Plans/Military_Training_Implementation_Plan.md)에 따라 DefenseTest에 건설 가능한 초기 훈련소와 병사 기초 훈련을 연결한다.

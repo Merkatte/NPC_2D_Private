@@ -1,3 +1,10 @@
+# 종묘장 초기 건립 — 2026-11-23
+
+- 기준 f36fada. 기존 사용자 변경은 `.gitignore`다. [승인 계획](../Archive/Plans/Seed_Nursery_Implementation_Plan.md)에 따라 농사·시설·UI C# 및 소유 문서는 nursery_code, 종묘장 PNG는 nursery_art, DefenseTest와 연관 프리팹·정의·CSV·임포터는 nursery_assembly가 담당했다.
+- 초기 단계 구현 완료. 독립 리뷰에서 파종 확인창의 실시간 재고 갱신을 보완한 뒤 재컴파일·기존 검사를 다시 통과했다. nursery_review 최종 판정 Approve, 잔여 지적 0건, 공통 수정 2회. 실제 플레이의 수확·재파종, 예약 환급·부족 후 재개, 비용 2 설정, 팝업 가독성은 사람 확인 항목이다.
+- 종묘장 건설 정의 ID 12, 두 건설 카탈로그, 밭 관리 팝업, 새 건물 스프라이트와 당근·감자·밀의 파종 및 전환 수량을 연결했다. 농부의 수확·운반은 기존 경로를 사용한다. 규칙과 코드 소유는 [종묘장](../Systems/Economy/Farming/Seed_Nursery.md)에 기록했다.
+- 첫 컴파일의 씨앗 선택 변수명 오류를 수정했다. Unity strict 컴파일 오류·경고 0, Edit Mode 건설 15·자원 6·파종 39개 통과. 지역화 38개·생성 일치·Editor 조회 6개 통과. 씬을 다시 불러온 뒤 Unity에서 팝업 1개, 상태 텍스트와 버튼 5개 연결을 확인했다. 로그는 `.harness-runs/seed-nursery/compile-final.json`, `.harness-runs/seed-nursery/existing-checks.json`, Unity Editor.log에 있다.
+
 # 밀 재배와 상단 판매 — 2026-11-22
 
 - 기준 7a8854f. 사용자 선택 첫 시안에서 성장 스프라이트 4장과 황금 이삭 아이콘을 연결했다. 그래픽 담당은 PNG, 배선 담당은 아이템 CSV·작물 정의·카탈로그·씨앗 선택 및 상단 팝업·두 씬의 시작 재고를 반영했다. 기존 사용자 변경은 `.gitignore`에 있다. [밀 생산 규칙](../Systems/Economy/Farming/Definition_and_Catalog.md) 참조.

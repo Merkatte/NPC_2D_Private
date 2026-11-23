@@ -10,3 +10,4 @@ buildingId,buildingType,displayName,requiredWork,maxWorkers,providedCapacity
 9,House,주택 4단계,300,2,0
 10,MilitaryTraining,군사훈련소,100,2,0
 11,ConstructionWorkshop,건설 공방,100,2,0
+12,SeedNursery,종묘장,100,2,0

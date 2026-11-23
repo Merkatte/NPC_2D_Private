@@ -18,7 +18,8 @@ public sealed class BuildingFactory : MonoBehaviour
 
     public bool CanStartNewConstruction(BuildingDefinition definition)
         => definition != null && (_defenseBattlefield
-            || (definition.BuildingType != BuildingType.MilitaryTraining && definition.BuildingType != BuildingType.ConstructionWorkshop))
+            || (definition.BuildingType != BuildingType.MilitaryTraining && definition.BuildingType != BuildingType.ConstructionWorkshop
+                && definition.BuildingType != BuildingType.SeedNursery))
             && (definition.BuildingType != BuildingType.House
             || (_housingDataContext && _housingManager
                 && _housingDataContext.TryGetTierByBuildingId(definition.Id, out var tier) && tier.Tier == 1));
@@ -68,7 +69,7 @@ public sealed class BuildingFactory : MonoBehaviour
                     || !created.TryConfigureHouse(_housingDataContext, tier, _housingManager, icon, out reason)))
                 return false;
             if (!created.TryConfigure(definition, _resourceManager, _itemDataContext, _cropCatalog,
-                    workArea, _defenseBattlefield, out reason))
+                    workArea, _defenseBattlefield, _destinationDB, out reason))
                 return false;
             created.transform.SetParent(parent, false);
             created.transform.position += entrance.position - created.Entrance.position;

@@ -27,7 +27,7 @@ Growing threshold 상승
   -> 소멸 중 새 crop 선택 시 소멸 완료 뒤 첫 stage 즉시 표시
 ```
 
-Harvesting 중 progress가 감소해도 마지막 stage를 유지한다. disable/re-enable 시 실행 중 coroutine을 취소하고 현재 FarmWorkSite 상태로 즉시 복원한다.
+종묘장이 수확 완료와 함께 같은 작물이나 다른 작물을 다시 심으면 기존 작물 소멸 뒤 새 작물의 첫 stage를 표시한다. Harvesting 중 progress가 감소해도 마지막 stage를 유지한다. disable/re-enable 시 실행 중 coroutine을 취소하고 현재 FarmWorkSite 상태로 즉시 복원한다.
 
 ## 주 소유 스크립트
 

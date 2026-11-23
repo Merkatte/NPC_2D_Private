@@ -63,6 +63,9 @@ public sealed class FarmSeedSource : MonoBehaviour, IClickPopupSource
         return true;
     }
 
+    public int GetPlantingCost(int seedItemId)
+        => _cropCatalog && _cropCatalog.TryGetDefinitionBySeedItemId(seedItemId, out var crop) ? crop.SeedsPerPlant : 0;
+
     public bool TryPlantSeed(int seedItemId, out SeedPlantResult result)
     {
         result = SeedPlantResult.FarmUnavailable;

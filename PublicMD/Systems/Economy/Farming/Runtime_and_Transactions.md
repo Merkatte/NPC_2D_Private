@@ -6,7 +6,7 @@
 
 ## 책임 경계
 
-- `FarmWorkSite`는 crop 선택, Growing/Harvesting 전환, pending yield와 수확물 인도를 소유한다.
+- `FarmWorkSite`는 crop 선택, Growing/Harvesting 전환, pending yield와 수확물 인도를 소유한다. 농장이 작기별 파종용 수확물과 판매분으로 돌아온 미인도 수확물을 보관한다. 종묘장이 다음 작물과 미사용 예약 씨앗 수량을 보관한다.
 - `FarmWorkSite`는 Farming과 Harvest를 phase로 게이트된 두 capability로 노출한다.
 - `FarmWorkSite`는 작업 영역을 격자로 나누고 Farming/Harvest batch마다 한 작업 위치를 제공한다.
 - `FarmWorkPhase`는 Growing과 Harvesting 상태를 식별한다.
@@ -19,7 +19,7 @@ FarmSeedSource.TryPlantSeed(seedItemId)
   -> catalog membership + Seed category + 대상/창고 수명 검증
   -> FarmWorkSite.TryPlantCrop(definition, warehouse) (internal)
   -> 초기화 성공 + 유효 definition + current crop 없음 확인
-  -> ResourceManager.TrySpend({seedItemId: 1}) 전량 차감 성공
+  -> ResourceManager.TrySpend({seedItemId: SeedsPerPlant}) 전량 차감 성공
   -> current definition + Growing + progress 0 + pending yield 초기화
   -> StateChanged (재고와 농장 상태 확정 이후)
 
@@ -32,10 +32,11 @@ TryInteract(Farming, strength)
 
 TryInteract(Harvest, strength, cargo)
   -> pending yield가 없으면 1회만 roll
-  -> cargo.TryAdd(outputItemId, pending yield)
-  -> 수락 0: 아무 상태도 바꾸지 않고 false
+  -> 반복 중이면 작기 전체에서 다음 파종분만 남김
+  -> cargo.TryAdd(outputItemId, 남은 판매분)
+  -> 운반·파종분 확보 모두 0이면 false
   -> 부분 수락: 수락량만 pending에서 차감하고 progress 유지, true
-  -> 전량 수락: progress 감소, 0이면 phase Growing + current definition 제거, true
+  -> 판매분 전량 인도: progress 감소, 0이면 다음 파종을 확정하거나 빈 밭으로 전환
   -> 성공한 상태 변경만 StateChanged
 
 TryGetActionPosition(Farming | Harvest, registered farm destination)
@@ -45,9 +46,9 @@ TryGetActionPosition(Farming | Harvest, registered farm destination)
   -> 배선·영역 오류 시 한 번 경고하고 registered destination 반환
 ```
 
-수확물은 `FarmWorkSite`가 창고에 직접 넣지 않고 `InteractionRequest.Cargo`(요청자가 들고 온 `ICarriedInventory`)로 인도한다. 창고까지의 운반과 입고는 [Inventory and Items](../Inventory_and_Items/README.md)가 소유한다. cargo가 없는 Harvest 요청은 한 번만 오류 로그를 남기고 거부한다.
+농사 중 판매분은 `InteractionRequest.Cargo`(요청자가 들고 온 `ICarriedInventory`)로 인도한다. 창고까지의 운반과 입고는 [Inventory and Items](../Inventory_and_Items/README.md)가 소유한다. cargo가 없는 Harvest 요청은 한 번만 오류 로그를 남기고 거부한다.
 
-pending yield는 한 번 굴린 뒤 전량이 cargo로 넘어갈 때까지 유지되며 재굴림하지 않는다. 부분 수락은 실제 작업 성과이므로 성공으로 보고하되 progress는 소모하지 않는다. 최종 수확 뒤 visual 완료를 기다리지 않고 농장은 선택 대기 상태가 된다.
+pending yield는 한 번 굴린 뒤 판매분과 종묘장 파종분 처리가 끝날 때까지 유지되며 재굴림하지 않는다. 부분 수락은 실제 작업 성과이므로 성공으로 보고하되 progress는 소모하지 않는다. 최종 수확 뒤 visual 완료를 기다리지 않고 수동 밭은 선택 대기 상태가 된다. 관리 밭의 반복·부족·해제 규칙은 [종묘장](Seed_Nursery.md)을 따른다.
 
 Farming과 Harvest가 phase로 배타적이므로 selector는 `FarmWorkPhase`를 직접 읽지 않고 평소의 `CanInteract` 조회만으로 "지금 수확 가능한 밭인지"를 판단한다.
 
@@ -76,13 +77,13 @@ Farming과 Harvest가 phase로 배타적이므로 selector는 `FarmWorkPhase`를
 
 - phase, progress, current crop은 scene의 `FarmWorkSite`만 저장한다.
 - 심기는 current crop이 없는 밭만 허용한다. progress 0이어도 이미 심은 작물은 교체·취소할 수 없다.
-- `TryPlantSeed`는 검증 후 씨앗 1개 차감 성공 시에만 작물을 적용한다. 차감과 상태 확정 사이에 외부 callback이나 추가 실패 분기를 두지 않는다.
-- public 무료 선택 API는 제거했다. `_startingDefinition`은 배치 시 초기 작물 설정에만 사용하며 플레이어 요청은 FarmSeedSource를 거친다.
-- 후보 조회·선택·취소는 재고와 농장을 변경하지 않는다. 재활성화는 이미 심은 작물이나 창고 재고를 초기화하지 않는다.
+- `TryPlantSeed`는 검증 후 정의의 SeedsPerPlant만큼 차감 성공 시에만 작물을 적용한다. 차감과 상태 확정 사이에 외부 callback이나 추가 실패 분기를 두지 않는다.
+- public 무료 선택 API는 제거했다. `_startingDefinition`은 배치 시 초기 작물 설정에만 사용하며 수동 심기는 FarmSeedSource, 반복 지정은 SeedNurseryFacility를 거친다.
+- 수동 씨앗창의 후보 조회·선택·확정 전 취소는 재고와 농장을 변경하지 않는다. 재활성화는 이미 심은 작물이나 창고 재고를 초기화하지 않는다.
 - current crop이 없거나 invalid하면 Farming과 Harvest interaction을 모두 정상적으로 거부한다.
-- 외부 cargo가 전량을 수락하기 전에는 progress를 소모하지 않는다.
+- 파종분을 제외한 판매분이 전부 운반되기 전에는 progress를 소모하지 않는다.
 - 거부된 yield는 재롤하지 않으며 production 난수는 주입된 `IRandomSource`만 사용한다.
-- 농장은 수확물을 창고나 특정 소비자에게 직접 넣지 않고 요청에 실려 온 cargo로만 인도한다.
+- 농장이 수확 시 판매분을 요청 cargo로 넘긴다. 밭을 제거해 운반할 수 없게 되면 남긴 파종분 중 미운반 판매분만 창고에 환급한다.
 - 위치는 batch를 구성할 때 한 번만 선택하며 같은 batch의 Move와 작업 action이 공유한다.
 - 기본 4 x 2 작업 셀은 한 순환 안에서 중복 없이 배정되지만 위치 예약·반납은 하지 않는다. 8명을 초과하거나 이전 batch가 끝나기 전에 순환하면 작업 위치가 겹칠 수 있다.
 - 작업 위치용 난수는 yield 난수와 분리하며 utility 후보 평가 중에는 소비하지 않는다.
@@ -105,8 +106,8 @@ FarmerTest의 `/InGameObjects/Map/Soil` 인스턴스에 FarmSeedSource를 추가
 ## 알려진 제약과 TBD
 
 - 공유 창고는 용량 제한이 있다. 부분 입고 잔량을 cargo에 보존하고 가득 찬 창고밖에 없으면 Farmer는 Idle 후 재판단한다.
-- 씨앗 소비와 심기 연결은 구현했다. 씨앗 구매·운반·자동 보충은 없으며 시작 재고 소진 후 다시 심을 수 없다. 실제 Play 검증은 별도다.
-- 서로 다른 작물이 한 봇짐에 섞이는 상황은 현재 게임 구조상 도달할 수 없다고 판단해 item type 불일치는 단순 거부로 처리한다.
+- 수동 밭과 종묘장의 첫 파종·부족 후 재개에는 창고 씨앗이 필요하다. 같은 작물의 반복 재배는 해당 작기의 수확물에서 파종분을 확보하므로 창고 씨앗이 0개여도 계속할 수 있다.
+- 밭마다 작물이 다르거나 재파종으로 품목이 바뀔 수 있다. 부분 적재한 농부는 다음 수확 품목이 다르면 먼저 입고한다. 이동 중에 품목이 바뀐 경우 수확 요청을 거부하고 다시 판단한다.
 
 ## 관련 문서
 
@@ -131,4 +132,4 @@ FarmWorkSite의 씨앗 심기 명령은 중앙 게임 시간 정지 중 거부�
 
 ## 성장용 기여량
 
-Farming 성공 결과는 최대 진행도 이내의 실제 증가분(FarmProgress), Harvest 성공 결과는 cargo가 받은 acceptedQuantity(HarvestItems)를 반환한다. 부분 수확은 해당 수락량만 인정하며 다음 수확에서는 남은 양만 계산한다. 작업·수확은 중앙 시간 정지와 유효하지 않은 strength를 거부한다. provider는 개인 숙련도를 변경하지 않는다.
+Farming 성공 결과는 최대 진행도 이내의 실제 증가분(FarmProgress), Harvest 성공 결과는 새로 운반한 생산량과 그 작업에서 처음 확보한 파종분의 합(HarvestItems)을 반환한다. 이전에 인정한 파종분이 해제되어 봇짐으로 돌아가도 기여를 다시 지급하지 않는다. 작업·수확은 중앙 시간 정지와 유효하지 않은 strength를 거부한다. provider는 개인 숙련도를 변경하지 않는다.

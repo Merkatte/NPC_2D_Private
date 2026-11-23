@@ -84,7 +84,12 @@ public sealed class FarmCropPresenter : MonoBehaviour
             return;
         }
 
-        if (!_observedDefinition || _observedDefinition != currentDefinition)
+        // A nursery can start the next cycle inside the final harvest transaction.
+        bool replanted = _observedDefinition && currentPhase == FarmWorkPhase.Growing &&
+            (_observedDefinition != currentDefinition || currentStageIndex < _observedStageIndex);
+        if (replanted) Enqueue(PresentationCommand.HarvestDisappear());
+
+        if (!_observedDefinition || _observedDefinition != currentDefinition || replanted)
         {
             if (IsBusy)
                 Enqueue(PresentationCommand.ImmediateSync(currentDefinition, currentStageIndex));

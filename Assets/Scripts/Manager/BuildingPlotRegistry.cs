@@ -35,6 +35,8 @@ public sealed class BuildingPlotRegistry : MonoBehaviour
             {
                 reason = type == BuildingType.MilitaryTraining
                     ? "군사훈련소는 마을에 한 채만 지을 수 있습니다. 기존 공사를 취소하거나 파괴된 훈련소의 잔해를 정리하세요."
+                    : type == BuildingType.SeedNursery
+                    ? "종묘장은 마을에 한 채만 지을 수 있습니다. 기존 공사를 취소하거나 잔해를 정리하세요."
                     : "건설 공방은 마을에 한 채만 지을 수 있습니다. 기존 공사를 취소하거나 파괴된 공방의 잔해를 정리하세요.";
                 return false;
             }
