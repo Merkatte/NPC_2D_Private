@@ -152,8 +152,9 @@ public class UIManager : MonoBehaviour, IUIService
         if (!_backBg)
             return;
 
-        if (HasOpenPopup)
-            _backBg.Show();
+        PopBase top = FindTopPopup();
+        if (top)
+            _backBg.Show(top.UsesUnscaledMotion);
         else
             _backBg.Hide();
     }

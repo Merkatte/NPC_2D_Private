@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: a3e6510c3e8f86d41907f44e3d9b9984
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6771633186136155683
+    second: archer-training_0
+  - first:
+      213: -4145748541501786275
+    second: archer-training_1
+  - first:
+      213: -3727524939588563798
+    second: archer-training_2
+  - first:
+      213: 1949724605440714574
+    second: archer-training_3
+  - first:
+      213: 2044435442446081632
+    second: archer-training_4
+  - first:
+      213: 8213576203483920558
+    second: archer-training_5
+  - first:
+      213: -2814021668550719021
+    second: archer-training_6
+  - first:
+      213: -7799177476277983111
+    second: archer-training_7
+  - first:
+      213: -2277669025551761729
+    second: archer-training_8
+  - first:
+      213: -5831710155950605989
+    second: archer-training_9
+  - first:
+      213: 6661828322616401789
+    second: archer-training_10
+  - first:
+      213: -6778052488273888560
+    second: archer-training_11
+  - first:
+      213: 615086205439778656
+    second: archer-training_12
+  - first:
+      213: 6948957947359238597
+    second: archer-training_13
+  - first:
+      213: 8919330107596343632
+    second: archer-training_14
+  - first:
+      213: 8017888137880258040
+    second: archer-training_15
+  - first:
+      213: 9214527693939469853
+    second: archer-training_16
+  - first:
+      213: -3019388337595553840
+    second: archer-training_17
+  - first:
+      213: -7147794173516604937
+    second: archer-training_18
+  - first:
+      213: 3981764074355128564
+    second: archer-training_19
+  - first:
+      213: -3954748056444719792
+    second: archer-training_20
+  - first:
+      213: 6557520112244028168
+    second: archer-training_21
+  - first:
+      213: 969552469753173311
+    second: archer-training_22
+  - first:
+      213: 5453343303369382085
+    second: archer-training_23
+  - first:
+      213: 8128785989339924788
+    second: archer-training_24
+  - first:
+      213: 686587097118829931
+    second: archer-training_25
+  - first:
+      213: 9146972349807914816
+    second: archer-training_26
+  - first:
+      213: 4309740514318030228
+    second: archer-training_27
+  - first:
+      213: 2756228951059712536
+    second: archer-training_28
+  - first:
+      213: 1915935534991009635
+    second: archer-training_29
+  - first:
+      213: 1231820549136604274
+    second: archer-training_30
+  - first:
+      213: -5450348881234847600
+    second: archer-training_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: archer-training_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 514
+        width: 116
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd99b1fae735602a0800000000000000
+      internalID: -6771633186136155683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5731b7aaa75776c0800000000000000
+      internalID: -4145748541501786275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 514
+        width: 116
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac0a6411db254cc0800000000000000
+      internalID: -3727524939588563798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_3
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47e125d230de0b10800000000000000
+      internalID: 1949724605440714574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_4
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 514
+        width: 114
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e9739f33b4f5c10800000000000000
+      internalID: 2044435442446081632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_5
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8b2482a0c7cf170800000000000000
+      internalID: 8213576203483920558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_6
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 514
+        width: 109
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d948c7a33692f8d0800000000000000
+      internalID: -2814021668550719021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_7
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978293a3861c3c390800000000000000
+      internalID: -7799177476277983111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 346
+        width: 104
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbeb310c6181460e0800000000000000
+      internalID: -2277669025551761729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_9
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59b689c28a911fa0800000000000000
+      internalID: -5831710155950605989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_10
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 346
+        width: 100
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fdf244091937c50800000000000000
+      internalID: 6661828322616401789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_11
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da7b7f6c258fe1a0800000000000000
+      internalID: -6778052488273888560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_12
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 346
+        width: 98
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f1b7d15a9398800800000000000000
+      internalID: 615086205439778656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_13
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9997b9f68af6060800000000000000
+      internalID: 6948957947359238597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_14
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 346
+        width: 98
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0590ab9e973d7cb70800000000000000
+      internalID: 8919330107596343632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_15
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5cb23e7c2454f60800000000000000
+      internalID: 8017888137880258040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 178
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ee242fd1490ef70800000000000000
+      internalID: 9214527693939469853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_17
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 179
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d7e8aaed4af816d0800000000000000
+      internalID: -3019388337595553840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_18
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 178
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f99fefd11fedcc90800000000000000
+      internalID: -7147794173516604937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_19
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 179
+        width: 102
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8795f4451124730800000000000000
+      internalID: 3981764074355128564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_20
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 178
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d22778899ed19c0800000000000000
+      internalID: -3954748056444719792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_21
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 179
+        width: 83
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803f8c18ccdf00b50800000000000000
+      internalID: 6557520112244028168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_22
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 178
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f359db695da847d00800000000000000
+      internalID: 969552469753173311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_23
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 179
+        width: 83
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8569367da2eab40800000000000000
+      internalID: 5453343303369382085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_24
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 10
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43947c50acf3fc070800000000000000
+      internalID: 8128785989339924788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 11
+        width: 82
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d622fb35f378900800000000000000
+      internalID: 686587097118829931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_26
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 10
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04fee90b3e290fe70800000000000000
+      internalID: 9146972349807914816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_27
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 11
+        width: 83
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495190ee9264fcb30800000000000000
+      internalID: 4309740514318030228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_28
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 10
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81acf8bb0a7104620800000000000000
+      internalID: 2756228951059712536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_29
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 11
+        width: 82
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367efafc735c69a10800000000000000
+      internalID: 1915935534991009635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_30
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 10
+        width: 95
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c5052534e481110800000000000000
+      internalID: 1231820549136604274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer-training_31
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 11
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0989c08d1987c54b0800000000000000
+      internalID: -5450348881234847600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      archer-training_0: -6771633186136155683
+      archer-training_1: -4145748541501786275
+      archer-training_10: 6661828322616401789
+      archer-training_11: -6778052488273888560
+      archer-training_12: 615086205439778656
+      archer-training_13: 6948957947359238597
+      archer-training_14: 8919330107596343632
+      archer-training_15: 8017888137880258040
+      archer-training_16: 9214527693939469853
+      archer-training_17: -3019388337595553840
+      archer-training_18: -7147794173516604937
+      archer-training_19: 3981764074355128564
+      archer-training_2: -3727524939588563798
+      archer-training_20: -3954748056444719792
+      archer-training_21: 6557520112244028168
+      archer-training_22: 969552469753173311
+      archer-training_23: 5453343303369382085
+      archer-training_24: 8128785989339924788
+      archer-training_25: 686587097118829931
+      archer-training_26: 9146972349807914816
+      archer-training_27: 4309740514318030228
+      archer-training_28: 2756228951059712536
+      archer-training_29: 1915935534991009635
+      archer-training_3: 1949724605440714574
+      archer-training_30: 1231820549136604274
+      archer-training_31: -5450348881234847600
+      archer-training_4: 2044435442446081632
+      archer-training_5: 8213576203483920558
+      archer-training_6: -2814021668550719021
+      archer-training_7: -7799177476277983111
+      archer-training_8: -2277669025551761729
+      archer-training_9: -5831710155950605989
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

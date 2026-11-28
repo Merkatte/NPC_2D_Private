@@ -14,6 +14,7 @@ public sealed class BackBg : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float _fadeOutDuration = 0.2f;
 
     private Tween _fadeTween;
+    private bool _usesUnscaledMotion;
 
     public event Action Clicked;
 
@@ -26,14 +27,17 @@ public sealed class BackBg : MonoBehaviour, IPointerClickHandler
         Clicked?.Invoke();
     }
 
-    public void Show()
+    public void Show() => Show(false);
+
+    internal void Show(bool useUnscaledMotion)
     {
         if (!_canvasGroup)
             return;
 
         _fadeTween?.Kill();
         gameObject.SetActive(true);
-        _fadeTween = _canvasGroup.DOFade(1f, _fadeInDuration);
+        _usesUnscaledMotion = useUnscaledMotion;
+        _fadeTween = _canvasGroup.DOFade(1f, _fadeInDuration).SetUpdate(_usesUnscaledMotion);
     }
 
     public void Hide()
@@ -45,7 +49,7 @@ public sealed class BackBg : MonoBehaviour, IPointerClickHandler
         }
 
         _fadeTween?.Kill();
-        _fadeTween = _canvasGroup.DOFade(0f, _fadeOutDuration)
+        _fadeTween = _canvasGroup.DOFade(0f, _fadeOutDuration).SetUpdate(_usesUnscaledMotion)
             .OnComplete(() => gameObject.SetActive(false));
     }
 }

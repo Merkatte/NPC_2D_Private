@@ -21,6 +21,7 @@ public abstract class PopBase : MonoBehaviour
 
     public PopupType PopupType => _popupType;
     public bool IsOpen => gameObject.activeSelf;
+    internal virtual bool UsesUnscaledMotion => false;
 
     // Called before Open, including rebinding an already visible popup. Legacy views need no source.
     internal virtual bool TryBindSource(IClickPopupSource source) => true;
@@ -125,7 +126,8 @@ public abstract class PopBase : MonoBehaviour
         _motionTween?.Kill();
         if (resetPosition)
             rect.anchoredPosition = _restingAnchoredPosition + Vector2.down * _offScreenDistance;
-        _motionTween = rect.DOAnchorPos(_restingAnchoredPosition, _enterDuration).SetEase(Ease.OutBack);
+        _motionTween = rect.DOAnchorPos(_restingAnchoredPosition, _enterDuration).SetEase(Ease.OutBack)
+            .SetUpdate(UsesUnscaledMotion);
     }
 
     private void PlayExitMotion(TweenCallback onDeactivate)
@@ -142,6 +144,7 @@ public abstract class PopBase : MonoBehaviour
         Vector2 offScreenPosition = _restingAnchoredPosition + Vector2.down * _offScreenDistance;
         _motionTween = rect.DOAnchorPos(offScreenPosition, _exitDuration)
             .SetEase(Ease.InBack)
+            .SetUpdate(UsesUnscaledMotion)
             .OnComplete(onDeactivate);
     }
 

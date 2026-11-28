@@ -1,3 +1,10 @@
+# 군사훈련소 UI 개편 — 2026-11-28
+
+- 기준 d9d8740. 기존 변경은 `.gitignore`, `AGENTS.md`, 두 README, `PublicMD.zip`, 11월 24일자 Status 문서 두 개, `output/UI/MilitaryTraining/`, `work/`에 있다. v04 승인 시안과 타격 GIF를 기준으로 작업한다.
+- feature_code는 군사훈련소 조회·성장 예측·팝업 C#과 지역화, art_assets는 검병·궁병 훈련 표현, wiring은 해당 팝업의 배선과 신규 아트의 임포트를 담당한다. 범위는 DefenseTest의 훈련소 UI다. 컴파일·관련 기존 검사·프리팹 참조·독립 코드 리뷰를 확인하며 공통 수정 예산은 2회다.
+- 구현 완료. [군사훈련소](../Systems/Combat/Defense/Military_Training.md) 명단·상세·성장 예고·진행 화면, 직업별 16프레임 모션, 시간 정지 중 팝업 조작을 연결했다. 상세의 다음 레벨까지 남은 양을 보완하고, 독립 리뷰에서 발견한 재사용 행의 이전 클릭이 다른 주민에게 전달되는 경우를 수정했다. training_review 최종 Approve, 차단 지적 0건.
+- 최종 Unity strict 컴파일 오류·경고 0, 기존 지역화 순수 검사 38개·생성 일치·Editor 조회 6개, 변경 범위 diff 검사 통과. Unity에서 팝업·명단 행·새 그래픽 참조 및 DefenseTest 등록 1개를 확인했다. 로그는 `.harness-runs/training-ui-v04/compile-row-final.json`, `localization.log`, `assembly/final-readback.json`에 있다. 실제 플레이 입력, 창 전환·가독성 및 타격·사격 타이밍은 수동 확인 항목이다.
+
 # 종묘장 초기 건립 — 2026-11-23
 
 - 기준 f36fada. 기존 사용자 변경은 `.gitignore`다. [승인 계획](../Archive/Plans/Seed_Nursery_Implementation_Plan.md)에 따라 농사·시설·UI C# 및 소유 문서는 nursery_code, 종묘장 PNG는 nursery_art, DefenseTest와 연관 프리팹·정의·CSV·임포터는 nursery_assembly가 담당했다.

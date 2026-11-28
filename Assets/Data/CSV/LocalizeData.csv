@@ -62,6 +62,55 @@ Id,Key,ko
 1408,TrainingLevelLimit,{0} · {1} Lv.{2} · 훈련 상한(Lv.{3})에 도달해 배정할 수 없습니다.
 1409,TrainingChooseCandidate,오른쪽 화살표를 눌러 훈련할 병사를 선택하세요.
 1410,TrainingCompletion,{0}의 훈련이 끝났습니다!
+1411,TrainingRoster,병사 명단
+1412,TrainingDetail,병사 정보
+1413,TrainingSession,훈련 현황
+1414,TrainingRosterHeading,훈련할 병사
+1415,TrainingCount,배정 가능  {0} / {1}명
+1416,TrainingName,{0} {1}
+1417,TrainingLevel,Lv.{0}
+1418,TrainingLevelState,Lv.{0}  ·  {1}
+1419,TrainingPair,{0:0.##} / {1:0.##}
+1420,TrainingNumber,{0:0.##}
+1421,TrainingCapReached,훈련 상한 도달
+1422,TrainingUnavailable,배정 불가
+1423,TrainingHealth,체력
+1424,TrainingDamage,공격력
+1425,TrainingRange,사거리
+1426,TrainingExperience,직업 숙련도
+1427,TrainingOpenConfirm,훈련하기
+1428,TrainingQuestion,훈련을 시작할까요?
+1429,TrainingArrivalNote,도착 후 훈련 시작
+1430,TrainingExpectedLevel,예상 레벨
+1431,TrainingLevelChange,Lv.{0}    →    Lv.{1}
+1432,TrainingExperienceChange,{0:0.##}  →  {1:0.##}
+1433,TrainingCurrent,현재 {0:0.##}
+1434,TrainingGain,예상 +{0:0.##}
+1435,TrainingExpectedDuration,예상 훈련 시간
+1436,TrainingSeconds,{0}초
+1437,TrainingDismiss,취소
+1438,TrainingStart,훈련 시작
+1439,TrainingCurrentExperience,현재 숙련도
+1440,TrainingRemaining,남은 시간
+1441,TrainingProgress,훈련 진행도
+1442,TrainingPercent,{0}%
+1443,TrainingApproaching,훈련소로 이동 중
+1444,TrainingPracticing,훈련 중
+1445,TrainingWaitingArrival,도착 후 시작
+1446,TrainingIdle,대기 중
+1447,TrainingPatrol,순찰 중
+1448,TrainingWatch,경계 중
+1449,TrainingMoving,이동 중
+1450,TrainingCombat,전투 중
+1451,TrainingFleeing,대피 중
+1452,TrainingResting,휴식 중
+1453,TrainingEating,식사 중
+1454,TrainingDrinking,물을 마시는 중
+1455,TrainingMaintaining,정비 중
+1456,TrainingWorking,작업 중
+1457,TrainingSelectionChanged,병사 상태가 바뀌었습니다. 명단에서 다시 선택하세요.
+1458,TrainingCapDetail,훈련 상한 Lv.{0} 도달
+1459,TrainingNextLevelRemaining,다음 레벨까지 {0:0.##}
 1501,ConstructionPrioritySet,1순위로 지정
 1502,ConstructionPriorityReplace,1순위 교체
 1503,ConstructionPriorityClear,1순위 해제

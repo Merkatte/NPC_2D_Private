@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: c305d1aa4db4e0d44a88b4924d7e9153
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4342361158149789154
+    second: guard-training_0
+  - first:
+      213: -8879232083228143156
+    second: guard-training_1
+  - first:
+      213: 1531477419049609612
+    second: guard-training_2
+  - first:
+      213: 7127610666654332345
+    second: guard-training_3
+  - first:
+      213: 5284942879832252302
+    second: guard-training_4
+  - first:
+      213: -4495157129709873356
+    second: guard-training_5
+  - first:
+      213: -1940819416981311905
+    second: guard-training_6
+  - first:
+      213: 792833302108216958
+    second: guard-training_7
+  - first:
+      213: 9094384571599577594
+    second: guard-training_8
+  - first:
+      213: 6993021127910705948
+    second: guard-training_9
+  - first:
+      213: 5806163183177131156
+    second: guard-training_10
+  - first:
+      213: 5671481619848118876
+    second: guard-training_11
+  - first:
+      213: 4239107727225842436
+    second: guard-training_12
+  - first:
+      213: -1522301142110227603
+    second: guard-training_13
+  - first:
+      213: 4246314206081198366
+    second: guard-training_14
+  - first:
+      213: -2106531770862645590
+    second: guard-training_15
+  - first:
+      213: -1748043672563311340
+    second: guard-training_16
+  - first:
+      213: 3858693346972736026
+    second: guard-training_17
+  - first:
+      213: -8774962321911065090
+    second: guard-training_18
+  - first:
+      213: 6198089913917774911
+    second: guard-training_19
+  - first:
+      213: 6393187949441620740
+    second: guard-training_20
+  - first:
+      213: 5030953695635362752
+    second: guard-training_21
+  - first:
+      213: -7329093977811812159
+    second: guard-training_22
+  - first:
+      213: 1648241491445516631
+    second: guard-training_23
+  - first:
+      213: 8600518421745537879
+    second: guard-training_24
+  - first:
+      213: 5454957757039690384
+    second: guard-training_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: guard-training_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 514
+        width: 106
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5d8fd677a234c30800000000000000
+      internalID: 4342361158149789154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc15fe8e671a6c480800000000000000
+      internalID: -8879232083228143156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 514
+        width: 95
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89ebf73996e04510800000000000000
+      internalID: 1531477419049609612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_3
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5773b332c5ae260800000000000000
+      internalID: 7127610666654332345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_4
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 514
+        width: 100
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f91a26c83e75940800000000000000
+      internalID: 5284942879832252302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_5
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437141a286efd91c0800000000000000
+      internalID: -4495157129709873356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_6
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 514
+        width: 103
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ee5ade503d015e0800000000000000
+      internalID: -1940819416981311905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_7
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 515
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e924a00b5b00b00800000000000000
+      internalID: 792833302108216958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 346
+        width: 103
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af16cf0759eb53e70800000000000000
+      internalID: 9094384571599577594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_9
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b4beb4aa33c0160800000000000000
+      internalID: 6993021127910705948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_10
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 346
+        width: 96
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494693917a2a39050800000000000000
+      internalID: 5806163183177131156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_11
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5244350c7625be40800000000000000
+      internalID: 5671481619848118876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_12
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 346
+        width: 102
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40be8e5a40654da30800000000000000
+      internalID: 4239107727225842436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_13
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 347
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63395f3d23bfdae0800000000000000
+      internalID: -1522301142110227603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_14
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 346
+        width: 200
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e192a22c540fdea30800000000000000
+      internalID: 4246314206081198366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_15
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 178
+        width: 200
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae48a9e38814c2e0800000000000000
+      internalID: -2106531770862645590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_16
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 178
+        width: 206
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d9ef49a83bdb7e0800000000000000
+      internalID: -1748043672563311340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_17
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 178
+        width: 211
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a1973a725dc8530800000000000000
+      internalID: 3858693346972736026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_18
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 178
+        width: 208
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5dd0d8242193680800000000000000
+      internalID: -8774962321911065090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_19
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 10
+        width: 203
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c100510f9040650800000000000000
+      internalID: 6198089913917774911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_20
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 10
+        width: 141
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b96c4419a29b850800000000000000
+      internalID: 6393187949441620740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_21
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 11
+        width: 74
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3d8c52bb981d540800000000000000
+      internalID: 5030953695635362752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_22
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 10
+        width: 124
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0821fbbd3d94a90800000000000000
+      internalID: -7329093977811812159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_23
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 11
+        width: 74
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7598ba957eabfd610800000000000000
+      internalID: 1648241491445516631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_24
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 10
+        width: 112
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7539854efed2b5770800000000000000
+      internalID: 8600518421745537879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard-training_25
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 11
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092cc1dad27e3bb40800000000000000
+      internalID: 5454957757039690384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      guard-training_0: 4342361158149789154
+      guard-training_1: -8879232083228143156
+      guard-training_10: 5806163183177131156
+      guard-training_11: 5671481619848118876
+      guard-training_12: 4239107727225842436
+      guard-training_13: -1522301142110227603
+      guard-training_14: 4246314206081198366
+      guard-training_15: -2106531770862645590
+      guard-training_16: -1748043672563311340
+      guard-training_17: 3858693346972736026
+      guard-training_18: -8774962321911065090
+      guard-training_19: 6198089913917774911
+      guard-training_2: 1531477419049609612
+      guard-training_20: 6393187949441620740
+      guard-training_21: 5030953695635362752
+      guard-training_22: -7329093977811812159
+      guard-training_23: 1648241491445516631
+      guard-training_24: 8600518421745537879
+      guard-training_25: 5454957757039690384
+      guard-training_3: 7127610666654332345
+      guard-training_4: 5284942879832252302
+      guard-training_5: -4495157129709873356
+      guard-training_6: -1940819416981311905
+      guard-training_7: 792833302108216958
+      guard-training_8: 9094384571599577594
+      guard-training_9: 6993021127910705948
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

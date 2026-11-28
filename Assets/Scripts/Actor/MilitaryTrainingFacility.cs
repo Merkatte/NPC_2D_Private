@@ -13,6 +13,7 @@ public sealed class MilitaryTrainingFacility : MonoBehaviour, IClickPopupSource
     private bool _hasArrived;
     private double _elapsedSeconds;
     private float _awardedExperience;
+    private uint _sessionVersion;
 
     internal Vector3 TrainingPosition => _trainingPoint.position;
     internal int TrainingLevelCap => _settings.TrainingLevelCap;
@@ -51,12 +52,35 @@ public sealed class MilitaryTrainingFacility : MonoBehaviour, IClickPopupSource
     private bool TryGetCandidate(DefenseActor actor, out MilitaryTrainingCandidate candidate)
     {
         candidate = default;
+        return actor && !actor.TrainingFacility && TryReadSoldier(actor, out candidate);
+    }
+
+    private bool TryReadSoldier(DefenseActor actor, out MilitaryTrainingCandidate candidate)
+    {
+        candidate = default;
         if (!actor || actor.Battlefield != _battlefield || !actor.isActiveAndEnabled ||
-            !actor.IsSoldier || !actor.CanAct || !actor.Worker || actor.TrainingFacility) return false;
+            !actor.IsSoldier || !actor.CanAct || !actor.Worker ||
+            !actor.Worker.TryGetCurrentState(out IStatView stats, out ActionType? action)) return false;
         NPCProfessionGrowth growth = actor.Worker.ProfessionGrowth;
         if (growth == null || !growth.TryGetProgress(actor.Role, out ProfessionProgress progress)) return false;
-        candidate = new MilitaryTrainingCandidate(actor, progress.Level, Math.Min(progress.LevelCap, _settings.TrainingLevelCap));
+        candidate = new MilitaryTrainingCandidate(actor, progress, Math.Min(progress.LevelCap, TrainingLevelCap),
+            stats, action);
         return true;
+    }
+
+    internal bool TryGetForecast(MilitaryTrainingCandidate selected, out int expectedLevel, out float gain,
+        out float durationSeconds)
+    {
+        expectedLevel = 0;
+        gain = durationSeconds = 0f;
+        if (!TryGetClickPopup(out _) || _trainee.Actor ||
+            !TryGetCandidate(selected.Actor, out MilitaryTrainingCandidate current) ||
+            !current.IsSameResident(selected) || !current.CanAssign ||
+            !current.Actor.Worker.ProfessionGrowth.TryPreviewTraining(current.Profession,
+                _settings.ProficiencyGain, TrainingLevelCap, out expectedLevel, out double actualGain)) return false;
+        gain = (float)actualGain;
+        durationSeconds = (float)(actualGain / _settings.ProficiencyGain * _settings.DurationSeconds);
+        return actualGain > 0d;
     }
 
     public bool TryAssign(MilitaryTrainingCandidate candidate)
@@ -64,20 +88,37 @@ public sealed class MilitaryTrainingFacility : MonoBehaviour, IClickPopupSource
         DefenseActor actor = candidate.Actor;
         if (!TryGetClickPopup(out _) || _trainee.Actor ||
             !TryGetCandidate(actor, out MilitaryTrainingCandidate current) || !current.CanAssign ||
-            current.LifetimeVersion != candidate.LifetimeVersion || current.Profession != candidate.Profession)
+            !current.IsSameResident(candidate))
             return false;
 
         _trainee = current;
+        ++_sessionVersion;
         actor.AssignTrainingFacility(this);
         return true;
     }
 
     public bool TryGetSession(out MilitaryTrainingCandidate trainee, out bool arrived, out float remainingSeconds)
     {
-        trainee = _trainee;
-        arrived = _hasArrived;
-        remainingSeconds = trainee.Actor ? (float)Math.Max(0d, _settings.DurationSeconds - _elapsedSeconds) : 0f;
-        return trainee.Actor;
+        bool found = TryGetSession(out MilitaryTrainingSession session);
+        trainee = session.Trainee;
+        arrived = session.HasArrived;
+        remainingSeconds = session.RemainingSeconds;
+        return found;
+    }
+
+    public bool TryGetSession(out MilitaryTrainingSession session)
+    {
+        session = default;
+        if (!TryGetClickPopup(out _) || !TryReadSoldier(_trainee.Actor, out MilitaryTrainingCandidate current) ||
+            !current.IsSameResident(_trainee) || current.Actor.TrainingFacility != this) return false;
+
+        double budget = Math.Max(0d, (double)_settings.ProficiencyGain - _awardedExperience);
+        if (!current.Actor.Worker.ProfessionGrowth.TryPreviewTraining(current.Profession, budget,
+            TrainingLevelCap, out _, out double remainingGain)) return false;
+        double remaining = Math.Min(Math.Max(0d, _settings.DurationSeconds - _elapsedSeconds),
+            remainingGain / _settings.ProficiencyGain * _settings.DurationSeconds);
+        session = new MilitaryTrainingSession(_sessionVersion, current, _hasArrived, (float)_elapsedSeconds, (float)remaining);
+        return true;
     }
 
     internal bool CanTrain(DefenseActor actor)
@@ -133,6 +174,11 @@ public sealed class MilitaryTrainingFacility : MonoBehaviour, IClickPopupSource
     public void CancelTraining()
     {
         if (_trainee.Actor) _trainee.Actor.CancelTrainingAssignment();
+    }
+
+    internal void CancelTraining(uint expectedVersion)
+    {
+        if (_sessionVersion == expectedVersion) CancelTraining();
     }
 
     private void OnDisable() => CancelTraining();
