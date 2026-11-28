@@ -1,3 +1,8 @@
+# 군사훈련소 화면 전환 — 2026-11-29
+
+- 기준 8bee654. 군사훈련소 내부 페이지 이동은 feature_code, 훈련소 프리팹의 표시 영역은 wiring이 담당한다. 기존 미커밋 변경은 `.gitignore`, 두 README, `PublicMD.zip`, 11월 24일자 Status 문서 두 개, `work/`에 있다. 확인 범위는 엄격 컴파일, 페이지 표시 영역과 참조, 독립 코드 리뷰이며 공통 수정 예산은 2회다.
+- 구현 완료. 내부 페이드는 전체 너비 가로 슬라이드로 교체했고 페이지를 프레임 안쪽에 클리핑한다. Unity 엄격 컴파일 오류·경고 0, 프리팹 임포트와 네 페이지·두 마스크 참조 재조회, diff 검사 통과. training_review 독립 리뷰 Approve. 로그는 `.harness-runs/training-slide/compile.json`, `assembly/readback.json`에 있다. 실제 플레이에서의 전환 감각은 수동 확인 항목이다.
+
 # 군사훈련소 UI 개편 — 2026-11-28
 
 - 기준 d9d8740. 기존 변경은 `.gitignore`, `AGENTS.md`, 두 README, `PublicMD.zip`, 11월 24일자 Status 문서 두 개, `output/UI/MilitaryTraining/`, `work/`에 있다. v04 승인 시안과 타격 GIF를 기준으로 작업한다.

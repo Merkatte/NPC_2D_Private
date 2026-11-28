@@ -91,7 +91,7 @@ public sealed class MilitaryTrainingPopup : PopBase
     private void OnEnable()
     {
         if (!HasConfiguration()) return;
-        _closeButton.onClick.AddListener(RequestClose);
+        _closeButton.onClick.AddListener(CloseFromHeader);
         _backButton.onClick.AddListener(BackToRoster);
         _assignButton.onClick.AddListener(OpenConfirmation);
         _dismissButton.onClick.AddListener(DismissConfirmation);
@@ -101,7 +101,7 @@ public sealed class MilitaryTrainingPopup : PopBase
 
     private void OnDisable()
     {
-        if (_closeButton) _closeButton.onClick.RemoveListener(RequestClose);
+        if (_closeButton) _closeButton.onClick.RemoveListener(CloseFromHeader);
         if (_backButton) _backButton.onClick.RemoveListener(BackToRoster);
         if (_assignButton) _assignButton.onClick.RemoveListener(OpenConfirmation);
         if (_dismissButton) _dismissButton.onClick.RemoveListener(DismissConfirmation);
@@ -232,6 +232,11 @@ public sealed class MilitaryTrainingPopup : PopBase
 
     private bool CanUse(Page page)
         => _isBound && _source && _pages.Current == page && !_pages.IsTransitioning;
+
+    private void CloseFromHeader()
+    {
+        if (_isBound && !_pages.BlocksHeader) RequestClose();
+    }
 
     private void OpenDetail(MilitaryTrainingCandidate selected)
     {
