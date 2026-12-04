@@ -16,10 +16,6 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
     private Vector3 _chargeScale;
     private Quaternion _weaponRotation;
     private Vector3 _weaponScale;
-    private float _elapsed;
-    private float _duration;
-    private bool _isRanged;
-    private bool _isAttacking;
     private bool _isDowned;
     private float _windupParticleElapsed = -1f;
     private void Awake()
@@ -43,16 +39,36 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
         if (_weaponRenderer && (role == NPCType.Guard || role == NPCType.Archer))
         { _weaponRenderer.sprite = role == NPCType.Archer ? _bow : _sword; _weaponRenderer.gameObject.SetActive(true); }
     }
-    public void BeginAttack(bool ranged, Vector3 target, float duration)
+    public void PresentAttack(bool ranged, float normalizedTime, float hitTimeRatio)
     {
-        if (_weaponRenderer && !_isDowned) _weaponRenderer.gameObject.SetActive(true);
-        _isRanged = ranged; _duration = Mathf.Max(0.1f, duration); _elapsed = 0f; _isAttacking = true;
+        if (_isDowned) return;
+        if (_weaponRenderer) _weaponRenderer.gameObject.SetActive(true);
+        if (!_weapon) return;
+        float phase = Mathf.Clamp01(normalizedTime);
+        float angle = ranged ? Mathf.Sin(phase * Mathf.PI * 2f) * 12f : SwordAngle(phase, hitTimeRatio);
+        _weapon.localRotation = _weaponRotation * Quaternion.Euler(0f, 0f, angle);
+        _weapon.localScale = ranged ? Vector3.Scale(_weaponScale,
+            new Vector3(1f - Mathf.Sin(phase * Mathf.PI) * 0.15f, 1f, 1f)) : _weaponScale;
+    }
+    private static float SwordAngle(float phase, float hitTimeRatio)
+    {
+        float contact = Mathf.Clamp(hitTimeRatio, 0.05f, 0.95f);
+        float windupEnd = contact * 0.7f;
+        float followThroughEnd = contact + (1f - contact) * 0.25f;
+        if (phase < windupEnd)
+            return Mathf.SmoothStep(0f, -20f, phase / windupEnd);
+        // The blade points sprite-up. ToolCarry +56 and anchor -146 give local-right;
+        // DefenseNPC's root Y180 rotation makes that world-left, then Flip mirrors it.
+        if (phase <= contact)
+            return Mathf.Lerp(-20f, -146f, (phase - windupEnd) / (contact - windupEnd));
+        if (phase < followThroughEnd)
+            return Mathf.Lerp(-146f, -192f, (phase - contact) / (followThroughEnd - contact));
+        return Mathf.SmoothStep(-192f, 0f, (phase - followThroughEnd) / (1f - followThroughEnd));
     }
     public void PresentEnemyAttack(DefenseEnemyAttackDefinition definition, float elapsed)
     {
         if (!definition || _isDowned) return;
         // The action supplies time; this adapter never releases a projectile or advances a cycle.
-        _isAttacking = false;
         float windup = Mathf.Clamp01(elapsed / definition.WindupSeconds);
         bool isWindingUp = elapsed < definition.WindupSeconds;
         Vector3 scale = Vector3.one;
@@ -126,20 +142,9 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
         if (_windupParticles) _windupParticles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         _windupParticleElapsed = -1f;
     }
-    private void LateUpdate()
-    {
-        if (_isDowned || !_isAttacking || !_weapon || Time.deltaTime <= 0f) return;
-        _elapsed += Time.deltaTime;
-        float phase = Mathf.Clamp01(_elapsed / _duration);
-        float swing = Mathf.Sin(phase * Mathf.PI * 2f);
-        _weapon.localRotation = _weaponRotation * Quaternion.Euler(0f, 0f, _isRanged ? swing * 12f : swing * 65f);
-        _weapon.localScale = _isRanged ? Vector3.Scale(_weaponScale, new Vector3(1f - Mathf.Sin(phase * Mathf.PI) * 0.15f, 1f, 1f)) : _weaponScale;
-    }
     public void StopAttack()
     {
         // Ending an action resets its pose, but an active soldier keeps carrying its weapon.
-        _isAttacking = false;
-        _elapsed = 0f;
         ClearWindupParticles();
         if (_body) { _body.localPosition = _bodyPosition; _body.localScale = _bodyScale; }
         if (_chargeVisual) { _chargeVisual.localScale = _chargeScale; _chargeVisual.gameObject.SetActive(false); }

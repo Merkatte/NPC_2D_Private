@@ -45,11 +45,20 @@ NPCComponent.Awake / ResetRuntimeState -> CarryVisualPresenter.ResetImmediate()
 
 도구 표시는 `WorkerNPC.Init`이 `NPCComponent.ApplyRoleTool`에 역할을 전달하면 `_roleTools`에서 sprite를 선택해 적용한다. 미등록 Farmer는 Awake 때 보관한 기본 도구를 사용하고 나머지는 숨긴다. ResetRuntimeState는 기본 sprite로 복원하고 도구를 숨긴다. 봇짐 표시는 cargo 상태를 따르는 별개 스위치다. 2026-09-26 Unity CLI로 `BuilderCitizenSetup.Setup`을 실행해 NPCGirl.prefab에 Farmer 호미와 Builder 망치 매핑을 저장했다.
 
+`ApplyRoleTool`은 도구 renderer 유무와 관계없이 선택적 Animator bool `IsHammering`을 Builder일 때만 true로 지정한다. `IsWorking`은 기존 작업 시작/종료 스위치이며 Builder의 Build/Maintain은 같은 API를 유지한다. Tool layer는 `IsWorking && IsHammering`이면 HammerWork, `IsWorking && !IsHammering`이면 기존 ToolWork, 작업이 끝나면 ToolCarry를 선택한다. 작업 중 역할 변경에도 두 work state를 직접 전환한다. reset은 두 bool을 false로 지워 pool 재사용에 역할이 남지 않으며, 매개변수가 없는 기존 controller도 안전하게 지원한다.
+
+HammerWork는 0.42초의 들어올림·빠른 내려찍기·작은 반동을 반복한다. 시간 `0/.08/.14/.19/.25/.34/.42`초의 Tool Z는 `-56/-30/-20/-100/-72/-88/-56`도다. 망치 머리는 sprite의 +Y에 있고, 손잡이의 slice pivot `(0.5085324, 0.35)`를 중심으로 회전한다. 음수 Z는 머리를 local 오른쪽으로 옮기며 NPCGirl/DefenseNPC root의 Y180°가 이를 world 왼쪽으로 바꾼다. Flip X scale -1이면 world 오른쪽이다. -100° 타격 자세에서 양쪽 모두 앞쪽 아래를 향한다. loop 시작·끝은 앞쪽 준비 각도 -56°로 같게 하여 반복마다 뒤쪽으로 돌아가지 않는다. Tool 위치0/scale1과 Visual의 작은 상하 움직임·squash는 유지하며, 공통 ToolCarry의 Z56°는 바꾸지 않는다. base clip 경로는 `Visual`, Defense override는 `BodyPose/Visual`이다. Farmer ToolWork/ToolCarry 원본은 유지한다. 검의 공격은 이 작업 layer가 아니라 [Defense Presentation](../../Combat/Defense/Presentation.md)의 action 시간 샘플을 사용한다.
+
+조립 명령 `Tools/NPC/Apply Role Tool Animations`(`RoleToolAnimationSetup.Apply`)은 두 HammerWork clip, `NPCGirl_Move.controller`의 Tool layer와 IsHammering, `NPCGirlDefense.overrideController`의 새 mapping만 저장한다. Play/Prefab Mode 및 저장되지 않은 대상 asset/subasset 변경이 있으면 중단한다. 같은 명령을 재적용할 수 있고 scene/prefab·다른 layer·기존 override mapping은 보존한다. 과거 `NPCGirlToolLayerConfigurator.Configure/Validate`는 역할 분기 전 두 상태의 정확한 조건을 전제하므로 이 구성의 재설정·검증에 사용하지 않는다. 실행 결과와 사람 화면 확인 여부는 작업 기록을 따른다.
+
+기존 망치 모션만 보정할 때는 `Tools/NPC/Update Hammer Work Clips`(`RoleToolAnimationSetup.UpdateHammerClips`)를 사용한다. 기존 두 clip의 존재와 저장 상태, idle Editor를 먼저 확인하고 두 clip만 저장하여 controller·transition·override mapping은 다시 작성하지 않는다. 방향 계산과 직렬화 검사는 실제 화면 확인을 대신하지 않는다.
+
 ## 주 소유 스크립트
 
 | 경로 | 한 줄 책임 |
 |---|---|
 | `Assets/Scripts/System/Actor/NPCComponent.cs` | NPC 이동 root, 방향 scale, Animator parameter, 도구 표시, cargo와 combat runtime state 소유, 화물 표시 요청을 `CarryVisualPresenter`로 전달 |
+| `Assets/Editor/SceneWork/RoleToolAnimationSetup.cs` | 두 망치 작업 clip과 Tool layer 역할 분기·Defense override를 제한된 네 asset에 조립 |
 | `Assets/Scripts/System/Actor/CarryVisualPresenter.cs` | 화물 전용 Animator 재생, 동일 상태 재요청 guard, pool 재사용을 위한 즉시 Hidden 복구 |
 | `Assets/Scripts/System/Actor/GroundDepthSort.cs` | 안정적인 지면 anchor와 명시적 공중 상태로 객체 하나의 SortingGroup 순서를 갱신하는 공통 presenter |
 | `Assets/Editor/SceneWork/DepthOrderSetup.cs` | 승인된 DefenseTest 씬·15개 프리팹에 지면 그룹·공중 예외·UI 순서를 조립하고 해당 파일만 저장하는 Editor 명령 |

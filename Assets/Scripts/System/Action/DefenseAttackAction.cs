@@ -24,7 +24,7 @@ public sealed class DefenseAttackAction : DefaultAction
         { Fail("Enemy attack definition requires an explicit projectile prefab."); return; }
         BeginSwing();
     }
-    private void BeginSwing()
+    private void BeginSwing(bool presentPose = true)
     {
         _elapsed = 0f; _hasHit = false;
         _releasedProjectiles = 0;
@@ -33,14 +33,14 @@ public sealed class DefenseAttackAction : DefaultAction
         if (target.IsValid)
         {
             actionContext.Component.Flip(target.Target.Position.x < _actor.Position.x);
+            if (_enemyAttack || _actor.Role == NPCType.Guard) _swingTarget.Set(target.Target, target.Owner);
         }
         if (_enemyAttack)
         {
-            if (target.IsValid) _swingTarget.Set(target.Target, target.Owner);
             if (_actor.Presentation) _actor.Presentation.PresentEnemyAttack(_enemyAttack, 0f);
         }
-        else if (target.IsValid && _actor.Presentation)
-            _actor.Presentation.BeginAttack(_actor.Role == NPCType.Archer, target.Target.Position, 1f / _combat.AttackSpeed);
+        else if (presentPose && target.IsValid && _actor.Presentation)
+            _actor.Presentation.PresentAttack(_actor.Role == NPCType.Archer, 0f, _actor.Settings.HitTimeRatio);
     }
     public override void Tick()
     {
@@ -55,8 +55,16 @@ public sealed class DefenseAttackAction : DefaultAction
             return;
         }
         float interval = 1f / _combat.AttackSpeed;
+        bool isGuard = _actor.Role == NPCType.Guard;
+        if (isGuard && (!_swingTarget.IsValid || !ReferenceEquals(target.Target, _swingTarget.Target)))
+        { RequestReplan(); return; }
         _elapsed += Time.deltaTime;
-        if (!_hasHit && _elapsed >= interval * _actor.Settings.HitTimeRatio)
+        float hitTimeRatio = _actor.Settings.HitTimeRatio;
+        bool hitsThisFrame = !_hasHit && _elapsed >= interval * hitTimeRatio;
+        if (_actor.Presentation)
+            _actor.Presentation.PresentAttack(_actor.Role == NPCType.Archer,
+                isGuard && hitsThisFrame ? hitTimeRatio : _elapsed / interval, hitTimeRatio);
+        if (hitsThisFrame)
         {
             _hasHit = true;
             if (_actor.Role == NPCType.Archer)
@@ -73,7 +81,8 @@ public sealed class DefenseAttackAction : DefaultAction
                     actionContext.Stat.ProfessionGrowth.Award(NPCType.Guard, WorkContributionKind.Damage, damage);
             }
         }
-        if (_elapsed >= interval) BeginSwing();
+        // Even a frame spanning the entire cycle must render contact before the next windup.
+        if (_elapsed >= interval) BeginSwing(!isGuard || !hitsThisFrame);
     }
     private void TickEnemyAttack(CombatTargetHandle target)
     {

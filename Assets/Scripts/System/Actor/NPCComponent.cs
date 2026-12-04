@@ -15,6 +15,7 @@ public class NPCComponent : MonoBehaviour
     private static readonly int SpeedParameterHash = Animator.StringToHash("Speed");
     private static readonly int IsInsideBuildingParameterHash = Animator.StringToHash("IsInsideBuilding");
     private static readonly int IsWorkingParameterHash = Animator.StringToHash("IsWorking");
+    private static readonly int IsHammeringParameterHash = Animator.StringToHash("IsHammering");
     private static readonly int IdleStateHash = Animator.StringToHash("Idle");
     private static readonly int SpawnLandingStateHash = Animator.StringToHash("SpawnLanding");
     private const float SpawnLandingAuthoredFallDuration = 0.7f;
@@ -44,6 +45,7 @@ public class NPCComponent : MonoBehaviour
     private bool _hasSpeedParameter;
     private bool _hasInsideBuildingParameter;
     private bool _hasIsWorkingParameter;
+    private bool _hasIsHammeringParameter;
     private bool _movedThisFrame;
 
     public Vector3 Position => MoveRoot.position;
@@ -147,6 +149,10 @@ public class NPCComponent : MonoBehaviour
 
     public void ApplyRoleTool(NPCType role)
     {
+        if (_animator && _hasIsHammeringParameter)
+        {
+            _animator.SetBool(IsHammeringParameterHash, role == NPCType.Builder);
+        }
         if (!_toolRenderer)
             return;
         // Unconfigured older prefabs retain their original Farmer tool.
@@ -227,6 +233,10 @@ public class NPCComponent : MonoBehaviour
             {
                 _hasIsWorkingParameter = true;
             }
+            else if (parameter.nameHash == IsHammeringParameterHash && parameter.type == AnimatorControllerParameterType.Bool)
+            {
+                _hasIsHammeringParameter = true;
+            }
         }
 
         if (!_requiresAnimator)
@@ -272,6 +282,11 @@ public class NPCComponent : MonoBehaviour
         if (_hasIsWorkingParameter)
         {
             _animator.SetBool(IsWorkingParameterHash, false);
+        }
+
+        if (_hasIsHammeringParameter)
+        {
+            _animator.SetBool(IsHammeringParameterHash, false);
         }
 
         if (_animator.isActiveAndEnabled)

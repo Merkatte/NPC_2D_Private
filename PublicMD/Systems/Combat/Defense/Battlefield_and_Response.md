@@ -20,6 +20,8 @@ NPCManager의 예약 또는 웨이브 생성이 DefenseActor.BindBattlefield 후
 
 DefenseAttackAction은 공격 주기의 설정 비율에서 한 번 타격/발사한다. 근접 벽 commitment는 실제 hit에서 생긴다. 화살은 발사 시 target+Unity owner를 고정하고 이동 후 한 번 피해를 준다. target 소실/Downed이면 사라지고 새 target을 찾지 않는다.
 
+기본 공격은 같은 액션 경과 시간을 `PresentAttack`에 전달한다. 검객은 타격 프레임에 정확한 HitTimeRatio 접촉 자세를 먼저 적용한 뒤 기존 피해/성장을 지급하며, 한 프레임이 공격 주기 전체를 넘겨도 다음 준비 자세로 접촉을 덮어쓰지 않는다. AttackSpeed/HitTimeRatio/피해와 주기 초기화 규칙은 유지한다. 검객은 시작 때 보관한 대상이 교체되면 새 대상에 이전 베기의 피해를 넘기지 않고 재판단한다. target 소실·거리 이탈과 Stop/Clear는 피해 없이 표현을 정리한다. animation event나 표현 adapter가 피해를 호출하지 않는다.
+
 선택적 `DefenseActor._enemyAttackDefinition`이 연결된 Enemy는 같은 `DefenseAttackAction`에서 별도 공격 주기를 실행한다. GoblinArrow는 눌렀다가 튀어오를 때 화살 1개, ShamanEnergyBall은 빠른 상하 변형과 구체 충전 뒤 에너지 구체 1개, SalamanderFireBurst는 느린 들숨 뒤 불덩이를 짧게 연속 발사한다. 액션이 windup·release·burst count·recovery와 실제 발사를 소유하며, 표현 adapter에는 액션의 경과 시간만 전달한다. 기본 임시값은 고블린 0.45초/0.55초, 샤먼 0.8초/0.6초, 샐러맨더 1초/0.65초(windup/recovery)이며 샐러맨더는 0.12초 간격 5발이다. 모든 projectile은 기존 지정 대상 추적과 1회 피해 규칙을 사용하고 광역·화상은 없다. 발사 때 벽 commitment를 기록한다.
 
 새 공격은 각 Tick에 기존 stat 사거리를 확인하고 대상 변경·소실·사거리 이탈 시 미발사분을 취소하고 재판단한다. Stop/Fail/RequestReplan/Clear와 actor disable/Unbind/Downed는 몸 자세와 충전 표시를 정리한다. 이미 발사한 projectile은 기존 수명 규칙을 유지한다. 프레임 지연으로 여러 release 시점을 지난 경우 액션은 아직 발사하지 않은 수량만 따라잡는다. `Time.deltaTime`과 action pause가 진행을 멈추며 animation event는 피해를 만들지 않는다. profile 없는 slime·검객·궁수는 기존 AttackSpeed/HitTimeRatio 분기를 그대로 사용한다.
