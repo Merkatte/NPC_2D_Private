@@ -34,6 +34,8 @@ BuildingFactory의 DefenseBattlefield/DefenseMaintenanceRegistry/DefenseDurabili
 
 기존 Restaurant/Inn/Warehouse/Soil 외형과 신규 GuardPost prefab을 연결한다. BuildingConstructionSetup은 신규·기존 GuardPost prefab 모두에 전용 GuardPostPositionRandom 자식의 SeededRandomSource(seed 1977)를 생성·재사용하고 GuardPost._positionRandomSource에 연결한다. _patrolArea는 완공 시 Factory가 부지 영역을 주입한다. scene 참조는 Factory가 주입하고 prefab에 scene object 참조를 저장하지 않는다. 목적지/provider/용량 등록은 인스턴스별이며 destroy/unregister의 반복도 안전해야 한다. 등록 실패·재시도·Missing Script/GUID/child provider·초기화 순서를 검사한다. 실제 NPC 이용과 화면은 자동 검증하지 않는다. 동적 로딩/철거 gameplay는 후속이며 이 책임을 선행 확대하지 않는다.
 
+DefenseTest 신축용 prefab은 고정 입구를 정렬한 뒤 건물 그림의 밑변이 부지 기준 y1.5, 가로 중심이 x0에 놓이도록 visual 위치를 보정한다. Warehouse/Restaurant/Inn/GuardPost는 Defense variant의 Visual 위치 override를 사용하고 공용 InGame 원본은 유지한다. MilitaryTraining/ConstructionWorkshop/SeedNursery는 각 Defense prefab의 visual과 클릭 전용 trigger collider offset을 함께 옮긴다. House의 기존 bottom-center 단계별 sprite와 Visual y1.5는 유지하며, 바닥형 Farm은 별도 기존 배치를 유지한다. 건물 크기, 입구·작업점·navigation·전투/물리 collider는 변경하지 않는다. 창고의 작은 기존 클릭/물리 영역과 초소의 전투 collider는 visual을 따라 이동하지 않는다. 현재 최대 건물 표시 범위는 부지 기준 x±4.48, y1.5~7.72이며 공사 가림막 배선은 [Presentation](Presentation.md)을 따른다. 기존 씬에 배치된 초기 시설5개는 이번 신축용 prefab 보정 범위에 포함하지 않는다.
+
 기존 GuardTest의 scene-native 농장은 씨앗 선택 source가 없는 구성을 유지한다. 새로 생성하는 Soil prefab 농장에는 collider와 같은 오브젝트의 FarmSeedSource가 필수다. GuardTest의 기존 Storage는 같은 오브젝트를 용량 제공자로 이관하며, 기존에 없던 입고 목적지나 클릭 collider를 추가하지 않는다.
 
 비-Play 단위 검사는 생산 코드의 정리 콜백을 명시적으로 호출하여 등록 해제·반복 정리·다른 시설 보존을 검증한다. Unity가 실제 플레이에서 삭제 콜백을 전달하는 동작은 이 검사 범위가 아니며 사람의 확인 항목으로 남긴다.

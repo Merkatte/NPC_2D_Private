@@ -29,6 +29,10 @@ BuildingTest는 기존 Materials/EmptyPlot을 재사용하며 Scaffolding을 Low
 
 DefenseTest의 EmptyPlot 11개는 밭 대신 망치 문양 나무 표지판 `Assets/Art/Generated/Buildings/Construction/construction-sign.png`를 사용한다. 이미지 원본은 1254×1254 RGBA, Single Sprite, PPU300, center pivot이며 자식의 local position `(0,3,0)`과 sorting order1을 유지하고 scale을 `(0.6,0.6,1)`로 설정한다. 보이는 표지판 폭은 약1.72 world units다. 빈 부지6개는 활성, `_initialFacility`가 연결된 기존 시설5개의 표지판은 편집 상태에서도 비활성으로 저장한다. 런타임 표시 전환은 기존 ConstructionVisual이 소유하며 실제 농장 Soil 이미지는 교체하지 않는다. 이 배선은 DefenseTest 씬에 적용한 설정이며 전체 DefenseSetup 재생성 도구는 수정하지 않았다.
 
+DefenseTest의 신축 가능 빈 부지6개는 건물 밑변 정렬과 함께 공사 레이어를 보정했다. LowerFrame/UpperFrame/Cover의 local position은 `(0.028,-1.318,0)`, 골조 scale은 `(1.05,1.8,1)`, Cover scale은 `(1.4,1.8,1)`이다. 자재와 EmptyPlot 및 기존 시설5개 부지는 유지한다. 가림막 PNG 전체 사각형 대신 실제 천 내부 범위(이미지 x270~1260, y260~800)를 기준으로 계산했으며, 보정 후 천 내부 x±4.62/y1.37~7.85가 신축 건물의 최대 표시 범위 x±4.48/y1.5~7.72를 포함한다. 천 내부 alpha는 최소251/255로 완전 불투명255를 보장하는 새 아트는 아니다. 외곽까지 포함한 표시 폭은 약9.98로 가로 부지 간격11 이내다.
+
+이6개 ConstructionLayers의 GroundDepthSort `_groundYOffset`은 `-0.01`이며 같은 입구 깊이의 시설보다 앞에 그린다. 정지 자세의 가림 범위를 보정한 것으로 기존 등장·퇴장 중 투명도/크기 변화와 단계 임계값은 유지한다. 수동 `Tools/NPC/Defense/Apply Depth Order`는 현재 offset을0으로 다시 설정하므로 이 씬 보정 후 재실행 시 해당값을 보존/재적용해야 한다. 이 변경에서는 전체 재생성 메뉴를 실행하거나 생성 도구를 수정하지 않았다.
+
 전용 적용 메뉴는 세 이미지 import와 BuildingTest 부지 6개만 변경하며 저장되지 않은 씬·Play·컴파일·PrefabStage에서는 거부한다. 원래 씬 구성을 복원한다. 전체 Setup은 더 넓은 초기 조립 작업이므로 표현만 갱신할 때 사용하지 않는다.
 
 검증 결과는 PROGRESS를 따른다. 자동 Play/게임 화면 검증은 제외하며 실제 단계 전환·레이어 겹침·취소/재착공은 사람 확인 항목이다.
