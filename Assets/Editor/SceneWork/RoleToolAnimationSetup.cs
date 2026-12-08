@@ -5,7 +5,7 @@ using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Authoring only: the four named assets are the complete save boundary.
+// Authoring only: each menu saves only its explicitly named animation assets or prefabs.
 public static class RoleToolAnimationSetup
 {
     private const string ControllerPath = "Assets/Animation/NPCGirl_Move.controller";
@@ -15,6 +15,131 @@ public static class RoleToolAnimationSetup
     private const string WorkingParameter = "IsWorking";
     private const string HammerParameter = "IsHammering";
     private static readonly float[] _keyTimes = { 0f, 0.08f, 0.14f, 0.19f, 0.25f, 0.34f, 0.42f };
+
+    [MenuItem("Tools/NPC/Apply Role Tool Poses")]
+    public static void ApplyToolPoses()
+    {
+        Require(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling &&
+            !EditorApplication.isUpdating && !PrefabStageUtility.GetCurrentPrefabStage(),
+            "Role tool pose authoring requires an idle Editor outside Play Mode and Prefab Mode.");
+        string[] paths = { "Assets/Prefab/InGame/NPCGirl.prefab", "Assets/Prefab/Defense/DefenseNPC.prefab" };
+        var contents = new GameObject[paths.Length];
+        var changed = new bool[paths.Length];
+        try
+        {
+            // Prepare both isolated contents before the first save. Never save open scenes.
+            for (int i = 0; i < paths.Length; i++)
+            {
+                RequireCleanAsset(paths[i]);
+                GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i]);
+                Require(asset, "Required role tool prefab is missing: " + paths[i]);
+                foreach (Component component in asset.GetComponentsInChildren<Component>(true))
+                    Require(!component || !EditorUtility.IsDirty(component),
+                        "Preserve unsaved prefab component edits before authoring: " + paths[i]);
+                contents[i] = PrefabUtility.LoadPrefabContents(paths[i]);
+                changed[i] = ConfigureToolPoseHierarchy(contents[i]);
+                if (changed[i]) ConfigureGuardToolPose(contents[i].GetComponent<NPCComponent>());
+            }
+            for (int i = 0; i < paths.Length; i++)
+                if (changed[i])
+                {
+                    PrefabUtility.SaveAsPrefabAsset(contents[i], paths[i], out bool success);
+                    Require(success, "Could not save role tool prefab: " + paths[i]);
+                }
+        }
+        finally
+        {
+            foreach (GameObject root in contents)
+                if (root) PrefabUtility.UnloadPrefabContents(root);
+        }
+        Debug.Log("RoleToolAnimationSetup applied role tool pose wiring to NPCGirl and DefenseNPC only. " +
+            "Existing wired poses, animation assets and scenes were preserved.");
+    }
+
+    // Also used by DefenseSetup on its isolated, unsaved worker copy. No asset is saved here.
+    public static bool ConfigureToolPoseHierarchy(GameObject root)
+    {
+        NPCComponent component = root.GetComponent<NPCComponent>();
+        Require(component, "Role tool authoring requires NPCComponent.");
+        var data = new SerializedObject(component);
+        var renderer = data.FindProperty("_toolRenderer").objectReferenceValue as SpriteRenderer;
+        Require(renderer, "Role tool authoring requires the existing tool renderer.");
+        Transform visual = root.transform.Find("BodyPose/Visual");
+        if (!visual) visual = root.transform.Find("Visual");
+        Transform tool = visual ? visual.Find("ToolAnchor/Tool") : null;
+        Require(tool, "Role tool authoring requires the existing Visual/ToolAnchor/Tool path.");
+        DefenseCombatPresentation presentation = root.GetComponent<DefenseCombatPresentation>();
+        Transform rolePose = tool.Find("RolePose");
+        if (rolePose)
+        {
+            Transform motion = rolePose.Find("SwordMotion");
+            Transform sprite = motion ? motion.Find("ToolVisual") : null;
+            Require(sprite && renderer.transform == sprite &&
+                data.FindProperty("_roleToolPose").objectReferenceValue == rolePose &&
+                data.FindProperty("_toolVisual").objectReferenceValue == sprite,
+                "Existing RolePose hierarchy does not match NPCComponent references; preserve it for inspection.");
+            if (presentation)
+            {
+                var combat = new SerializedObject(presentation);
+                Transform assignedMotion = combat.FindProperty("_swordMotion").objectReferenceValue as Transform;
+                Require(!assignedMotion || assignedMotion == motion, "Existing sword motion reference differs.");
+                bool changed = !assignedMotion;
+                combat.FindProperty("_swordMotion").objectReferenceValue = motion;
+                combat.FindProperty("_weapon").objectReferenceValue = tool.parent;
+                combat.FindProperty("_weaponRenderer").objectReferenceValue = renderer;
+                combat.ApplyModifiedPropertiesWithoutUndo();
+                return changed;
+            }
+            return false;
+        }
+        Require(renderer.transform == tool && !data.FindProperty("_roleToolPose").objectReferenceValue &&
+            !data.FindProperty("_toolVisual").objectReferenceValue,
+            "Unexpected tool pose references; preserve the existing configuration for inspection.");
+        rolePose = CreateToolChild(tool, "RolePose");
+        Transform swordMotion = CreateToolChild(rolePose, "SwordMotion");
+        Transform toolVisual = CreateToolChild(swordMotion, "ToolVisual");
+        SpriteRenderer replacement = toolVisual.gameObject.AddComponent<SpriteRenderer>();
+        EditorUtility.CopySerialized(renderer, replacement);
+        data.FindProperty("_toolRenderer").objectReferenceValue = replacement;
+        data.FindProperty("_roleToolPose").objectReferenceValue = rolePose;
+        data.FindProperty("_toolVisual").objectReferenceValue = toolVisual;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        if (presentation)
+        {
+            var combat = new SerializedObject(presentation);
+            combat.FindProperty("_swordMotion").objectReferenceValue = swordMotion;
+            combat.FindProperty("_weapon").objectReferenceValue = tool.parent;
+            combat.FindProperty("_weaponRenderer").objectReferenceValue = replacement;
+            combat.ApplyModifiedPropertiesWithoutUndo();
+        }
+        UnityEngine.Object.DestroyImmediate(renderer);
+        return true;
+    }
+
+    public static void ConfigureGuardToolPose(NPCComponent component)
+    {
+        var data = new SerializedObject(component);
+        SerializedProperty roles = data.FindProperty("_roleTools");
+        for (int i = 0; i < roles.arraySize; i++)
+        {
+            SerializedProperty role = roles.GetArrayElementAtIndex(i);
+            if (role.FindPropertyRelative("_role").intValue != (int)NPCType.Guard) continue;
+            // ToolCarry is exactly +56, independent of the prefab's saved preview rotation.
+            role.FindPropertyRelative("_localPositionOffset").vector3Value =
+                Quaternion.Euler(0f, 0f, -56f) * new Vector3(0.22f, -0.30f, 0f);
+            role.FindPropertyRelative("_localAngleOffset").floatValue = -156f;
+            role.FindPropertyRelative("_gripOffset").vector2Value = new Vector2(0.055f, -0.482f);
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static Transform CreateToolChild(Transform parent, string name)
+    {
+        var child = new GameObject(name);
+        child.layer = parent.gameObject.layer;
+        child.transform.SetParent(parent, false);
+        return child.transform;
+    }
 
     [MenuItem("Tools/NPC/Update Hammer Work Clips")]
     public static void UpdateHammerClips()

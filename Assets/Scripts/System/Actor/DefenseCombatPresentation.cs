@@ -5,6 +5,7 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
 {
     [SerializeField] private Transform _body;
     [SerializeField] private Transform _weapon;
+    [SerializeField] private Transform _swordMotion;
     [SerializeField] private SpriteRenderer _weaponRenderer;
     [SerializeField] private Sprite _sword;
     [SerializeField] private Sprite _bow;
@@ -16,6 +17,8 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
     private Vector3 _chargeScale;
     private Quaternion _weaponRotation;
     private Vector3 _weaponScale;
+    private Quaternion _swordMotionRotation;
+    private NPCType _role;
     private bool _isDowned;
     private float _windupParticleElapsed = -1f;
     private void Awake()
@@ -32,10 +35,13 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
             _chargeVisual.gameObject.SetActive(false);
         }
         if (_weapon) { _weaponRotation = _weapon.localRotation; _weaponScale = _weapon.localScale; }
+        if (_swordMotion) _swordMotionRotation = _swordMotion.localRotation;
         ClearWindupParticles();
     }
     public void SetRole(NPCType role)
     {
+        StopAttack();
+        _role = role;
         if (_weaponRenderer && (role == NPCType.Guard || role == NPCType.Archer))
         { _weaponRenderer.sprite = role == NPCType.Archer ? _bow : _sword; _weaponRenderer.gameObject.SetActive(true); }
     }
@@ -43,12 +49,33 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
     {
         if (_isDowned) return;
         if (_weaponRenderer) _weaponRenderer.gameObject.SetActive(true);
-        if (!_weapon) return;
         float phase = Mathf.Clamp01(normalizedTime);
+        if (!ranged && _role == NPCType.Guard && _swordMotion)
+        {
+            _swordMotion.localRotation = _swordMotionRotation *
+                Quaternion.Euler(0f, 0f, GuardSwordAngle(phase, hitTimeRatio));
+            return;
+        }
+        if (!_weapon) return;
         float angle = ranged ? Mathf.Sin(phase * Mathf.PI * 2f) * 12f : SwordAngle(phase, hitTimeRatio);
         _weapon.localRotation = _weaponRotation * Quaternion.Euler(0f, 0f, angle);
         _weapon.localScale = ranged ? Vector3.Scale(_weaponScale,
             new Vector3(1f - Mathf.Sin(phase * Mathf.PI) * 0.15f, 1f, 1f)) : _weaponScale;
+    }
+    private static float GuardSwordAngle(float phase, float hitTimeRatio)
+    {
+        float contact = Mathf.Clamp(hitTimeRatio, 0.05f, 0.95f);
+        float windupEnd = contact * 0.7f;
+        float followThroughEnd = contact + (1f - contact) * 0.25f;
+        // Carry +56 and role -156 establish -100 degrees; only the grip-centered
+        // motion rotates here, leaving the hand and sprite grip offset fixed.
+        if (phase < windupEnd)
+            return Mathf.SmoothStep(0f, 80f, phase / windupEnd);
+        if (phase <= contact)
+            return Mathf.Lerp(80f, 10f, (phase - windupEnd) / (contact - windupEnd));
+        if (phase < followThroughEnd)
+            return Mathf.Lerp(10f, -5f, (phase - contact) / (followThroughEnd - contact));
+        return Mathf.SmoothStep(-5f, 0f, (phase - followThroughEnd) / (1f - followThroughEnd));
     }
     private static float SwordAngle(float phase, float hitTimeRatio)
     {
@@ -149,6 +176,7 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
         if (_body) { _body.localPosition = _bodyPosition; _body.localScale = _bodyScale; }
         if (_chargeVisual) { _chargeVisual.localScale = _chargeScale; _chargeVisual.gameObject.SetActive(false); }
         if (_weapon) { _weapon.localRotation = _weaponRotation; _weapon.localScale = _weaponScale; }
+        if (_swordMotion) _swordMotion.localRotation = _swordMotionRotation;
     }
     public void ShowDowned()
     {
@@ -158,6 +186,6 @@ public sealed class DefenseCombatPresentation : MonoBehaviour
         if (_body) _body.localRotation = _bodyRotation * Quaternion.Euler(0f, 0f, 85f);
     }
     public void ResetPose()
-    { _isDowned = false; StopAttack(); if (_body) _body.localRotation = _bodyRotation; }
+    { _isDowned = false; _role = default; StopAttack(); if (_body) _body.localRotation = _bodyRotation; }
     private void OnDisable() { ResetPose(); }
 }

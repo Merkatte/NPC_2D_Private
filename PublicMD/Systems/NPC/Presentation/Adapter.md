@@ -28,7 +28,7 @@ MoveAction/GuardAction -> NPCComponent.Move(direction)
 
 BaseBuildingAction -> SetInsideBuilding(bool)
 BaseWorkingAction(Farming/Harvest) -> SetWorking(bool)
-WorkerNPC.Init(role) -> ApplyRoleTool(role) -> sprite 교체 + SetToolVisible
+WorkerNPC.Init(role) -> ApplyRoleTool(role) -> sprite/고정 자세 적용 + SetToolVisible
 
 WorkerInventory 적재/이관/Clear -> 생성자 콜백
   -> NPCComponent.SetCarryVisible(bool)
@@ -43,7 +43,13 @@ NPCComponent.Awake / ResetRuntimeState -> CarryVisualPresenter.ResetImmediate()
 
 `Visual`의 자손인 `CarryAnchor -> CarryMotion -> Basket` 계층은 부모 `Visual`이 Idle/Move/ToolWork에서 움직이는 `localPosition.y`/`localScale`을 자동으로 상속한다. `CarryMotion`은 그 위에 자기 자신의 등장/퇴장 모션만 합성하므로 메인 클립에 화물 트랙을 추가할 필요가 없다.
 
-도구 표시는 `WorkerNPC.Init`이 `NPCComponent.ApplyRoleTool`에 역할을 전달하면 `_roleTools`에서 sprite를 선택해 적용한다. 미등록 Farmer는 Awake 때 보관한 기본 도구를 사용하고 나머지는 숨긴다. ResetRuntimeState는 기본 sprite로 복원하고 도구를 숨긴다. 봇짐 표시는 cargo 상태를 따르는 별개 스위치다. 2026-09-26 Unity CLI로 `BuilderCitizenSetup.Setup`을 실행해 NPCGirl.prefab에 Farmer 호미와 Builder 망치 매핑을 저장했다.
+도구 표시는 `WorkerNPC.Init`이 `NPCComponent.ApplyRoleTool`에 역할을 전달하면 `_roleTools`에서 sprite를 선택해 적용한다. 미등록 Farmer는 Awake 때 보관한 기본 도구를 사용하고 나머지는 숨긴다. ResetRuntimeState는 기본 sprite와 Awake에서 저장한 고정 자세·sprite 위치로 복원하고 도구를 숨긴다. 봇짐 표시는 cargo 상태를 따르는 별개 스위치다. 2026-09-26 Unity CLI로 `BuilderCitizenSetup.Setup`을 실행해 NPCGirl.prefab에 Farmer 호미와 Builder 망치 매핑을 저장했다.
+
+`RoleTool`의 `_localPositionOffset`(Vector3), `_localAngleOffset`(Z도), `_gripOffset`(Vector2)은 Inspector에서 역할별로 조정한다. 위치·각도는 `Tool/RolePose`의 Awake 기본 local pose에 더하며, grip은 sprite pivot에서 손잡이까지의 sprite-local 단위 벡터다. `ToolVisual.localPosition`은 기본 위치에서 grip을 뺀다. 기본값 0은 기존 도구 모습을 유지한다. 역할 전환 전에 기본값을 복구하고 해당 row를 적용하므로 이전 역할의 offset이 남지 않는다. 새 참조가 없는 기존 prefab은 sprite 교체만 수행한다.
+
+NPCGirl과 DefenseNPC의 도구 계층은 기존 `Visual/ToolAnchor/Tool` 아래에 `RolePose/SwordMotion/ToolVisual`을 덧붙인다(Defense는 `BodyPose/Visual`). Animator는 기존 Tool 경로만, NPCComponent는 `_roleToolPose`의 위치·회전과 `_toolVisual`의 위치만, DefenseCombatPresentation은 `_swordMotion`의 회전만 소유한다. renderer를 ToolVisual로 옮겨 `_toolRenderer`와 Defense `_weaponRenderer`를 연결하고, 활의 `_weapon`은 계속 ToolAnchor를 가리킨다. 몸·팔·손 sprite와 기존 clip 경로는 바꾸지 않는다. Farmer/Builder/Archer row는 보정 0이며 기존 망치 0.42초 모션도 그대로다.
+
+`Tools/NPC/Apply Role Tool Poses`(`RoleToolAnimationSetup.ApplyToolPoses`)는 저장된 NPCGirl/DefenseNPC 두 prefab만 대상으로 한다. idle Editor·Prefab Mode 밖·대상 asset/component의 미저장 변경 부재를 확인하고, 두 isolated contents를 준비한 뒤 해당 prefab만 저장한다. 처음 계층을 추가할 때 기존 Guard row에 손 위치 `(0.22,-0.30)`를 ToolCarry 56도의 역회전으로 환산한 위치, 각도 `-156`, grip `(0.055,-0.482)`를 설정한다. NPCGirl에 새 Guard row를 추가하지 않는다. 이미 연결된 계층에 재실행하면 튜닝값을 보존한다. scene·clip·controller·importer는 이 명령의 저장 범위 밖이다. DefenseSetup 재생성도 같은 계층 계약을 사용하며 새 역할 row의 세 offset을 명시적으로 0 초기화한다.
 
 `ApplyRoleTool`은 도구 renderer 유무와 관계없이 선택적 Animator bool `IsHammering`을 Builder일 때만 true로 지정한다. `IsWorking`은 기존 작업 시작/종료 스위치이며 Builder의 Build/Maintain은 같은 API를 유지한다. Tool layer는 `IsWorking && IsHammering`이면 HammerWork, `IsWorking && !IsHammering`이면 기존 ToolWork, 작업이 끝나면 ToolCarry를 선택한다. 작업 중 역할 변경에도 두 work state를 직접 전환한다. reset은 두 bool을 false로 지워 pool 재사용에 역할이 남지 않으며, 매개변수가 없는 기존 controller도 안전하게 지원한다.
 
@@ -58,7 +64,7 @@ HammerWork는 0.42초의 들어올림·빠른 내려찍기·작은 반동을 반
 | 경로 | 한 줄 책임 |
 |---|---|
 | `Assets/Scripts/System/Actor/NPCComponent.cs` | NPC 이동 root, 방향 scale, Animator parameter, 도구 표시, cargo와 combat runtime state 소유, 화물 표시 요청을 `CarryVisualPresenter`로 전달 |
-| `Assets/Editor/SceneWork/RoleToolAnimationSetup.cs` | 두 망치 작업 clip과 Tool layer 역할 분기·Defense override를 제한된 네 asset에 조립 |
+| `Assets/Editor/SceneWork/RoleToolAnimationSetup.cs` | 두 망치 작업 clip·Tool layer·Defense override와 별도 메뉴의 두 prefab 도구 자세 계층을 각각 제한된 범위에 조립 |
 | `Assets/Scripts/System/Actor/CarryVisualPresenter.cs` | 화물 전용 Animator 재생, 동일 상태 재요청 guard, pool 재사용을 위한 즉시 Hidden 복구 |
 | `Assets/Scripts/System/Actor/GroundDepthSort.cs` | 안정적인 지면 anchor와 명시적 공중 상태로 객체 하나의 SortingGroup 순서를 갱신하는 공통 presenter |
 | `Assets/Editor/SceneWork/DepthOrderSetup.cs` | 승인된 DefenseTest 씬·15개 프리팹에 지면 그룹·공중 예외·UI 순서를 조립하고 해당 파일만 저장하는 Editor 명령 |

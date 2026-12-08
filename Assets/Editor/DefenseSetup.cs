@@ -351,23 +351,42 @@ public static class DefenseSetup
             {
                 Sprite sword = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Generated/guard-sword.png")
                     .OfType<Sprite>().Single(sprite => sprite.name == "guard-sword_0");
-                Set(presentation, "_weapon", tool.transform.parent); Set(presentation, "_weaponRenderer", tool);
+                Set(presentation, "_weapon", visual.Find("ToolAnchor")); Set(presentation, "_weaponRenderer", tool);
                 Set(presentation, "_sword", sword); Set(presentation, "_bow", Sprite("archer-bow"));
                 Edit(component, data =>
                 {
                     SerializedProperty roles = data.FindProperty("_roleTools");
-                    SerializedProperty guard = roles.GetArrayElementAtIndex(roles.arraySize++);
-                    guard.FindPropertyRelative("_role").intValue = (int)NPCType.Guard;
-                    guard.FindPropertyRelative("_sprite").objectReferenceValue = sword;
-                    SerializedProperty role = roles.GetArrayElementAtIndex(roles.arraySize++);
-                    role.FindPropertyRelative("_role").intValue = (int)NPCType.Archer;
-                    role.FindPropertyRelative("_sprite").objectReferenceValue = Sprite("archer-bow");
+                    SetRoleTool(roles, NPCType.Guard, sword);
+                    SetRoleTool(roles, NPCType.Archer, Sprite("archer-bow"));
                 });
+                RoleToolAnimationSetup.ConfigureToolPoseHierarchy(root);
+                RoleToolAnimationSetup.ConfigureGuardToolPose(component);
             }
             if (!isEnemy) CreateFleeSpeech(root, actor);
             return PrefabUtility.SaveAsPrefabAsset(root, PrefabRoot + (isEnemy ? "DefenseEnemy.prefab" : "DefenseNPC.prefab")).GetComponent<WorkerNPC>();
         }
         finally { EditorSceneManager.ClosePreviewScene(preview); }
+    }
+
+    private static void SetRoleTool(SerializedProperty roles, NPCType role, Sprite sprite)
+    {
+        SerializedProperty row = null;
+        for (int i = 0; i < roles.arraySize; i++)
+            if (roles.GetArrayElementAtIndex(i).FindPropertyRelative("_role").intValue == (int)role)
+            {
+                row = roles.GetArrayElementAtIndex(i);
+                break;
+            }
+        if (row == null)
+        {
+            row = roles.GetArrayElementAtIndex(roles.arraySize++);
+            // Unity duplicates the last array element: new roles must start with neutral offsets.
+            row.FindPropertyRelative("_localPositionOffset").vector3Value = Vector3.zero;
+            row.FindPropertyRelative("_localAngleOffset").floatValue = 0f;
+            row.FindPropertyRelative("_gripOffset").vector2Value = Vector2.zero;
+        }
+        row.FindPropertyRelative("_role").intValue = (int)role;
+        row.FindPropertyRelative("_sprite").objectReferenceValue = sprite;
     }
 
     private static void ConfigurePoseAnimations(string name, Animator animator, NPCComponent component)

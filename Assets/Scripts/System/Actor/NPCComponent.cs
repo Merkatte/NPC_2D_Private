@@ -8,6 +8,12 @@ public class NPCComponent : MonoBehaviour
     {
         [SerializeField] private NPCType _role;
         [SerializeField] private Sprite _sprite;
+        [SerializeField] private Vector3 _localPositionOffset;
+        [SerializeField] private float _localAngleOffset;
+        [SerializeField] private Vector2 _gripOffset;
+        public Vector3 LocalPositionOffset => _localPositionOffset;
+        public float LocalAngleOffset => _localAngleOffset;
+        public Vector2 GripOffset => _gripOffset;
         public NPCType Role => _role;
         public Sprite Sprite => _sprite;
     }
@@ -28,6 +34,8 @@ public class NPCComponent : MonoBehaviour
     [SerializeField] private GameObject _gameObject;
     [SerializeField] [FormerlySerializedAs("_guardPerception")] private CombatPerception _combatPerception;
     [SerializeField] private SpriteRenderer _toolRenderer;
+    [SerializeField] private Transform _roleToolPose;
+    [SerializeField] private Transform _toolVisual;
     [SerializeField] private RoleTool[] _roleTools = System.Array.Empty<RoleTool>();
     [SerializeField] private CarryVisualPresenter _carryPresenter;
     [SerializeField] private AnimationClip _spawnLandingClip;
@@ -40,6 +48,9 @@ public class NPCComponent : MonoBehaviour
 
     private NPCStat _stat;
     private Sprite _defaultToolSprite;
+    private Vector3 _defaultRoleToolPosition;
+    private Quaternion _defaultRoleToolRotation;
+    private Vector3 _defaultToolVisualPosition;
     private readonly CombatRuntimeState _combatRuntimeState = new CombatRuntimeState();
     private WorkerInventory _cargo;
     private bool _hasSpeedParameter;
@@ -62,6 +73,12 @@ public class NPCComponent : MonoBehaviour
     void Awake()
     {
         _defaultToolSprite = _toolRenderer ? _toolRenderer.sprite : null;
+        if (_roleToolPose)
+        {
+            _defaultRoleToolPosition = _roleToolPose.localPosition;
+            _defaultRoleToolRotation = _roleToolPose.localRotation;
+        }
+        if (_toolVisual) _defaultToolVisualPosition = _toolVisual.localPosition;
         _cargo = new WorkerInventory(_cargoCapacity, SetCarryVisible);
         CacheAnimatorParameters();
 
@@ -100,6 +117,7 @@ public class NPCComponent : MonoBehaviour
             _toolRenderer.sprite = _defaultToolSprite;
             SetToolVisible(false);
         }
+        ApplyToolPose(default);
         _combatRuntimeState.ClearTarget();
         _cargo.Clear();
 
@@ -153,6 +171,7 @@ public class NPCComponent : MonoBehaviour
         {
             _animator.SetBool(IsHammeringParameterHash, role == NPCType.Builder);
         }
+        ApplyToolPose(default);
         if (!_toolRenderer)
             return;
         // Unconfigured older prefabs retain their original Farmer tool.
@@ -162,10 +181,23 @@ public class NPCComponent : MonoBehaviour
             if (tool.Role != role)
                 continue;
             sprite = tool.Sprite;
+            ApplyToolPose(tool);
             break;
         }
         _toolRenderer.sprite = sprite;
         SetToolVisible(sprite != null);
+    }
+
+    private void ApplyToolPose(RoleTool tool)
+    {
+        // Static role offsets never write the Animator's Tool or combat's SwordMotion.
+        if (_roleToolPose)
+        {
+            _roleToolPose.localPosition = _defaultRoleToolPosition + tool.LocalPositionOffset;
+            _roleToolPose.localRotation = _defaultRoleToolRotation * Quaternion.Euler(0f, 0f, tool.LocalAngleOffset);
+        }
+        if (_toolVisual)
+            _toolVisual.localPosition = _defaultToolVisualPosition - (Vector3)tool.GripOffset;
     }
 
     public void SetToolVisible(bool isVisible)

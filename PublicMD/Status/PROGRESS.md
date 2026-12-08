@@ -1,3 +1,10 @@
+# 직업별 도구 자세·검병 손잡이 회전 — 2026-12-06
+
+- 승인 계획 구현 완료. NPCComponent 역할 설정에 위치·각도·grip 보정을 추가하고, NPCGirl/DefenseNPC의 기존 Tool 아래 RolePose/SwordMotion/ToolVisual을 분리했다. 검병은 허리 옆 손 위치에서 손잡이를 축으로 베며, 기존 농부·망치·활 및 피해 시간은 유지한다. 캐릭터 손·팔 그림은 변경하지 않았다.
+- 코드 tool_pose_code, 배선 tool_pose_assembly, 독립 리뷰 tool_pose_review **Approve**. Unity CLI strict 컴파일 오류·경고0, 두 프리팹 Unity import 및 직렬화 참조·방향·기존 값 보존 확인, diff 검사 통과. CLI 메뉴 연결 실패 후 native Unity 메뉴로 적용했으며 실제 성공 로그와 실패 로그를 구분했다.
+- 로컬 작업 기록·로그: `.harness-runs/tool-pose-20261206/work-record.md`, `compile.json`, `assembly-native-import.log`(Git 이전 대상 아님). 실제 플레이의 손잡이 밀착·타격감·역할 전환/재사용 화면은 미검증인 사람 확인 항목이다. 자동 Play/화면 검증 및 새 검사 코드는 추가하지 않았다.
+- 2026-12-08 다른 컴퓨터 작업 인계: 최신 main을 받은 뒤 DefenseTest에서 검병의 대기·이동·양방향 공격과 농부/건설 유닛/궁병을 확인한다. 위치·각도·손잡이 보정은 DefenseNPC의 `NPCComponent → Role Tools`에서 조정한다. 세부 구조와 초기값은 [NPC 표현](../Systems/NPC/Presentation/Adapter.md), [Defense 표현](../Systems/Combat/Defense/Presentation.md)에 기록했다. 이미 프리팹에 적용되어 있으므로 Setup 메뉴 재실행은 필요 없다.
+
 # 군사훈련소 화면 전환 — 2026-11-29
 
 - 기준 8bee654. 군사훈련소 내부 페이지 이동은 feature_code, 훈련소 프리팹의 표시 영역은 wiring이 담당한다. 기존 미커밋 변경은 `.gitignore`, 두 README, `PublicMD.zip`, 11월 24일자 Status 문서 두 개, `work/`에 있다. 확인 범위는 엄격 컴파일, 페이지 표시 영역과 참조, 독립 코드 리뷰이며 공통 수정 예산은 2회다.
