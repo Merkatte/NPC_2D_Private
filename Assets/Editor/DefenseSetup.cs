@@ -16,6 +16,7 @@ public static class DefenseSetup
     private const string SourceScene = "Assets/Scenes/BuildingTest.unity";
     private const string TargetScene = "Assets/Scenes/DefenseTest.unity";
     private const string PrefabRoot = "Assets/Prefab/Defense/";
+    private const string NpcPrefabRoot = "Assets/Prefab/NPC/";
     private const string DataRoot = "Assets/Data/ScriptableObject/Defense/";
     private const string AnimationRoot = "Assets/Animation/Defense/";
     private const string ArtRoot = "Assets/Art/Generated/Defense/";
@@ -37,8 +38,8 @@ public static class DefenseSetup
                 throw new InvalidOperationException("Defense setup refuses unsaved scene changes.");
         if (File.Exists(TargetScene))
             throw new InvalidOperationException("DefenseTest already exists. Review existing changes before another assembly run.");
-        Require<GameObject>("Assets/Prefab/InGame/NPCGirl.prefab");
-        Require<GameObject>("Assets/Prefab/InGame/Enemy.prefab");
+        Require<GameObject>(NpcPrefabRoot + "NPCGirl.prefab");
+        Require<GameObject>(NpcPrefabRoot + "Enemies/Enemy.prefab");
         foreach (string name in new[] { "wall-intact", "wall-damaged", "wall-destroyed", "building-rubble", "archer-bow", "archer-arrow" })
             if (!File.Exists(ArtRoot + name + ".png")) throw new InvalidOperationException("Missing promoted defense art: " + name);
         SceneSetup[] previous = EditorSceneManager.GetSceneManagerSetup();
@@ -47,6 +48,7 @@ public static class DefenseSetup
         try
         {
             EnsureFolder(PrefabRoot.TrimEnd('/')); EnsureFolder(DataRoot.TrimEnd('/'));
+            EnsureFolder(NpcPrefabRoot + "Enemies");
             EnsureFolder(AnimationRoot.TrimEnd('/')); EnsureFolder(ArtRoot.TrimEnd('/'));
             ImportArt();
             if (!AssetDatabase.CopyAsset(SourceScene, TargetScene)) throw new InvalidOperationException("Could not copy BuildingTest.");
@@ -314,7 +316,7 @@ public static class DefenseSetup
         Scene preview = EditorSceneManager.NewPreviewScene();
         try
         {
-            var root = (GameObject)PrefabUtility.InstantiatePrefab(Require<GameObject>("Assets/Prefab/InGame/" + name + ".prefab"), preview);
+            var root = (GameObject)PrefabUtility.InstantiatePrefab(Require<GameObject>(NpcPrefabRoot + (isEnemy ? "Enemies/" : "") + name + ".prefab"), preview);
             // A dedicated copy permits the pose parent while preserving every original component and child.
             PrefabUtility.UnpackPrefabInstance(root, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             root.name = name;
@@ -363,7 +365,7 @@ public static class DefenseSetup
                 RoleToolAnimationSetup.ConfigureGuardToolPose(component);
             }
             if (!isEnemy) CreateFleeSpeech(root, actor);
-            return PrefabUtility.SaveAsPrefabAsset(root, PrefabRoot + (isEnemy ? "DefenseEnemy.prefab" : "DefenseNPC.prefab")).GetComponent<WorkerNPC>();
+            return PrefabUtility.SaveAsPrefabAsset(root, NpcPrefabRoot + (isEnemy ? "Enemies/DefenseEnemy.prefab" : "DefenseNPC.prefab")).GetComponent<WorkerNPC>();
         }
         finally { EditorSceneManager.ClosePreviewScene(preview); }
     }

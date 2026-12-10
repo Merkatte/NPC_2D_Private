@@ -112,7 +112,7 @@ tree/material/camera/project settings는 저장·수정하지 않는다. helper 
 
 | 변경 | 먼저 읽을 파일·에셋 |
 |---|---|
-| 이동·Flip | `NPCComponent.cs`, `Assets/Prefab/InGame/NPCGirl.prefab` |
+| 이동·Flip | `NPCComponent.cs`, `Assets/Prefab/NPC/NPCGirl.prefab` |
 | 통통 튀는 이동 clip | `Assets/Animation/DefaultAnim/NPCGirl_Move.anim`, `Assets/Animation/NPCGirl_Move.controller` |
 | 건물 출입 표현 | `NPCComponent.cs`, [Interaction and Destinations](../../World/Interaction_and_Destinations.md), enter/inside/exit clips |
 | 호미 표시·작업 모션 | `NPCComponent.cs`, tool carry/work clips, NPC prefab |
@@ -129,12 +129,15 @@ tree/material/camera/project settings는 저장·수정하지 않는다. helper 
   길드 직원은 은발 단발·반쯤 감긴 눈·작은 ㅅ 입·유니폼·앞으로 모은 손의 단일 투명 PNG다.
   길드 직원 importer는 실제 `_0` slice(1147×1150, PPU100, 중심 pivot)가 존재한다. DefenseTest 튜토리얼의 표시 전용 배우 배선은 GameFlow/Tutorial이 소유한다. 과거 제안 설정과 검증은 `.harness-runs/guild-clerk-20260920/`에 기록한다.
 
+- `Assets/Prefab/NPC/TempleSaint.prefab`: 신전 성녀의 표시 전용 프리팹. 사용자 선택 06 PNG를 변경 없이 `Assets/Art/Generated/NPC/temple-saint.png`로 복사했다. 감긴 눈의 작은 바깥 눈꼬리 포인트와 우측 사선 방향을 유지한다. `TempleSaint → Visual → Image` 구조이며 root의 SortingGroup과 기존 GroundDepthSort가 root 발 위치를 기준으로 깊이를 정한다.
+  이미지는 Single/PPU100/Point/무압축/FullRect/Clamp/no mipmap/sRGB/alpha transparency 설정이다. pivot `(0.5, 27/1254)`로 이미지 아래쪽 투명 여백을 보정하고, Image scale `0.10364583`으로 길드 접수원과 같은 약1.194 world unit의 가시 높이를 맞췄다(alpha≥128 범위 기준). 새 Animator·주민 AI·전투·상호작용·대화·신전 기능은 연결하지 않았으며 씬에도 배치하지 않았다. 실제 게임 화면에서의 표시 확인은 별도다.
+
 - `Assets/Animation/NPCGirl_Move.controller`: `Speed`, `IsInsideBuilding`, `IsWorking` parameter와 상태 전이를 소유한다. 메인 Animator(`NPCGirl` 루트)가 사용하며 `Visual`/`Visual/ToolAnchor/Tool`만 바인딩한다. `SpawnLanding`은 착지 시 직접 재생되는 1회성 상태이고 끝나면 Idle로 돌아간다.
 - `Assets/Animation/DefaultAnim/*`: idle, move, building, tool animation clip.
 - `Assets/Animation/Carry/NPCGirl_Carry.controller`: `HasCargo` parameter와 `Hidden -> Show -> Visible -> Hide -> Hidden` 상태 전이를 소유한다. `CarryAnchor`의 전용 Animator가 사용하며 `CarryMotion`만 바인딩한다.
 - `Assets/Animation/Carry/NPCGirl_CarryHidden.anim` / `CarryShow.anim` / `CarryVisible.anim` / `CarryHide.anim`: 화물 등장(작게 뿅 나타나 떨어지며 착지 후 반동)·퇴장(위로 튀며 축소) 1회성 clip. 알파 페이드 대신 position/squash-stretch만 사용.
 - `Assets/Animation/DefaultAnim/NPCGirl_SpawnLanding.anim`: `Visual`이 6유닛 위에서 내려오는 구간(0~0.7초), 엎어지듯 눌리는 착지(0.7~0.88초), 튀어 일어나 바로 서는 구간(0.88~1.34초)의 비반복 clip. 기본 시청 낙하 높이 6유닛은 clip만으로 표현한다.
-- `Assets/Prefab/InGame/NPCGirl.prefab`: 메인 Animator, visual, tool renderer, sensor, 화물 Animator+`CarryVisualPresenter`가 배선된 공유 NPC prefab.
+- `Assets/Prefab/NPC/NPCGirl.prefab`: 메인 Animator, visual, tool renderer, sensor, 화물 Animator+`CarryVisualPresenter`가 배선된 공유 NPC prefab.
 - `Assets/TestOnly/Editor/NPCGirlAnimatorControllerConfigurator.cs`: 메인 controller의 parameter와 전이를 멱등 구성·검증한다.
 - `Assets/TestOnly/Editor/NPCGirlToolLayerConfigurator.cs`: tool layer와 clip 배선을 구성·검증한다.
 - `Assets/TestOnly/Editor/NPCGirlCarryVisualConfigurator.cs`: 화물 controller의 parameter·상태·전이 배선을 검증한다(수정하지 않고 검증만).

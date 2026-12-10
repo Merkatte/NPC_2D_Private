@@ -87,8 +87,8 @@ Test/UI command
 
 ## Unity 배선과 검증 도구
 
-- `Assets/Prefab/InGame/NPCGirl.prefab`: Farmer·Guard·Builder가 공유하는 actor prefab. presentation이 주 소유한다. FarmerTest의 Builder 생성 entry는 BuilderActionSelector와 독립 BuilderStatContext를 참조한다.
-- `Assets/Prefab/InGame/Enemy.prefab`: Enemy용 별도 prefab. combat이 주 소유한다.
+- `Assets/Prefab/NPC/NPCGirl.prefab`: Farmer·Guard·Builder가 공유하는 actor prefab. presentation이 주 소유한다. FarmerTest의 Builder 생성 entry는 BuilderActionSelector와 독립 BuilderStatContext를 참조한다.
+- `Assets/Prefab/NPC/Enemies/Enemy.prefab`: Enemy용 별도 prefab. combat이 주 소유한다.
 - `Assets/Data/ScriptableObject/NPCPrefabCatalog.asset`: prefab catalog instance.
 - `Assets/TestOnly/TestNPCSpawnWindow.cs`: Farmer·Guard·Builder 생성 진입점 수동 확인 도구.
 - `Assets/TestOnly/TestEnemyRainSpawner.cs`: Enemy 연속 생성과 melee/ranged definition 교대 검증.

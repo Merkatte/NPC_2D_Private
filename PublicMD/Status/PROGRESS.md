@@ -1,3 +1,14 @@
+# NPC 프리팹 폴더 분리 — 2026-12-11
+
+- 주민 NPCGirl·DefenseNPC, 성녀 TempleSaint, MerchantCaravan, TransportBird를 `Assets/Prefab/NPC`로 모으고, Enemy·DefenseEnemy·DefenseGoblinArcher·DefenseShaman·DefenseSalamander는 그 아래 `Enemies`로 분리했다. 건물·UI·투사체·효과는 기존 위치에 유지한다.
+- 기존 `.meta`를 함께 이동해 GUID와 프리팹 내부 구성을 보존했다. 경로를 직접 사용하는 기존 Editor 도구 5개와 현재 기능 문서·구조 지도를 갱신했다. 아래 과거 작업 기록의 이전 경로는 당시 위치이며, 현재 위치는 이 항목과 [ProjectStructure](../ProjectStructure.md)를 따른다.
+- Unity Editor C# 컴파일·이동 import 성공(`moved=10`, `deleted=0`). 프리팹/meta 20개 원본 바이트 일치, GUID 보존·중복 부재, 옛 실행 경로 잔여 부재, 씬 미변경 및 `git diff --check`를 확인했다. 독립 `temple_saint_review` **Approve**, 지적 없음. 성녀 Prefab Mode는 새 위치에서 다시 열었다. Editor 조립 명령 재실행·Play·게임 화면은 미검증이다. 작업 기록과 원본 로그: `.harness-runs/npc-prefab-folders-20261211/`.
+
+# 성녀 NPC 표시 프리팹 — 2026-12-11
+
+- 사용자 선택 성녀06 이미지를 `Assets/Art/Generated/NPC/temple-saint.png`에 원본 복사하고 `Assets/Prefab/InGame/TempleSaint.prefab`을 제작했다. 길드 접수원에 가까운 가시 높이, 발 기준 pivot, Point 필터·무압축, 기존 지면 깊이 정렬을 구성했다. 상세 구조는 [NPC 표현](../Systems/NPC/Presentation/Adapter.md)에 기록한다.
+- 오늘은 프리팹 제작까지만 진행하라는 사용자 범위에 따라 씬 배치·주민 AI·대화·신전 기능·새 애니메이션은 연결하지 않았다. 원본 PNG 바이트 일치, Unity 이미지/프리팹 import 성공, importer·GUID/fileID·깊이 배선·발 기준/크기 확인, tracked 및 새 텍스트 파일 공백 검사 통과. 독립 `temple_saint_review` **Approve**, findings 없음. C# 변경 없음. 실제 Play/게임 화면은 미검증이며 현재 열려 있던 DefenseTest는 저장·변경하지 않았다. 작업 기록: `.harness-runs/temple-saint-prefab-20261211/work-record.md`.
+
 # 미사용 씬 정리 — 2026-12-11
 
 > **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` · `GuardTest` · `BuildingTest` · `LocalizeTest` · `TerrainTest` · `TileMapTest` · `HarnessTest` · `URP2DSceneTemplate` · `Lit2DSceneTemplate` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.

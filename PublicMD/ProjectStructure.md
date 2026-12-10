@@ -1,6 +1,6 @@
 # Project Structure
 
-> 문서 기준일: 2026-10-30
+> 문서 기준일: 2026-12-11
 > 이 문서는 전체 구조 지도와 기능 문서 라우팅만 소유한다. 구체 클래스 흐름과 Unity 배선은 `PublicMD/Systems`의 해당 문서가 소유한다.
 
 ## 1. 구조 한눈에 보기
@@ -95,6 +95,8 @@ NPCManager / WorkerPool          생성과 조립
 | `Assets/Data/Struct` | 경계 사이를 전달하는 작은 request/result/value |
 | `Assets/Data/ScriptableObject/Script` | 공유 definition, cost와 tuning 타입 |
 | `Assets/TestOnly` | production이 의존하지 않는 수동 검증 도구 |
+| `Assets/Prefab/NPC` | 공유 주민 NPCGirl·DefenseNPC, 표시 전용 TempleSaint, MerchantCaravan, TransportBird 프리팹 |
+| `Assets/Prefab/NPC/Enemies` | Enemy·DefenseEnemy와 방어전 적 세 종류의 actor 프리팹. 투사체·효과는 기존 `Assets/Prefab/Defense/Enemies` 하위에 유지 |
 | `Assets/Art/Generated/Buildings` | `TownHall`, `Inn`, `Restaurant`, `Warehouse`, `GuardPost`, `MerchantCaravan`, `Farm`별 건물·밭 이미지와 `House`의 1~4단계 주택 스프라이트 시트 |
 | `Assets/Art/Generated/Crops` | `Carrot`, `Potato`, `Wheat`별 성장 단계와 아이콘, 당근 리깅 이미지는 `Carrot/Rigged` |
 | `Assets/Art/Generated/NPC` | 사람 NPC 이미지 |

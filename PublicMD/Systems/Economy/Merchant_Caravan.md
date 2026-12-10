@@ -95,6 +95,8 @@ Popup이 카트 변경마다 예상 판매 금액을 되묻는 데 쓴다(mutate
 
 `MerchantVisitPhase.cs`(전용 phase enum)는 2026-09-10에 제거했다 — 외부에 노출할 필요가 없고 방문 Coroutine의 순차 흐름만으로 충분했다.
 
+상단과 운반새의 프리팹은 `Assets/Prefab/NPC/MerchantCaravan.prefab`과 `Assets/Prefab/NPC/TransportBird.prefab`에 둔다. 2026-12-11 폴더 분리에서 기존 GUID와 내부 구성을 유지해 이동했다.
+
 ## 변경 유형별 최소 확인 범위
 
 | 변경 | 먼저 읽을 파일·문서 |

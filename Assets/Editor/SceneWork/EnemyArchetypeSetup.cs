@@ -10,11 +10,12 @@ using Object = UnityEngine.Object;
 public static class EnemyArchetypeSetup
 {
     private const string ArtFolder = "Assets/Art/Generated/Defense/Enemies/";
-    private const string PrefabFolder = "Assets/Prefab/Defense/Enemies";
+    private const string PrefabFolder = "Assets/Prefab/NPC/Enemies";
     private const string DefinitionFolder = "Assets/Data/ScriptableObject/Defense/Enemies";
-    private const string EnemySource = "Assets/Prefab/Defense/DefenseEnemy.prefab";
+    private const string EnemySource = PrefabFolder + "/DefenseEnemy.prefab";
     private const string ArrowSource = "Assets/Prefab/Defense/Arrow.prefab";
-    private const string EffectsFolder = PrefabFolder + "/Effects";
+    private const string EffectsFolder = "Assets/Prefab/Defense/Enemies/Effects";
+    private const string ProjectilesFolder = "Assets/Prefab/Defense/Enemies/Projectiles";
     private const string ParticleShader = "Universal Render Pipeline/Particles/Unlit";
     private static readonly string[] _names = { "DefenseGoblinArcher", "DefenseShaman", "DefenseSalamander" };
 
@@ -309,15 +310,16 @@ public static class EnemyArchetypeSetup
             RequireUnused(DefinitionFolder + "/" + name + "Attack.asset");
             RequireUnused(DefinitionFolder + "/" + name + "Stat.asset");
         }
-        RequireUnused(PrefabFolder + "/Projectiles/EnergyOrb.prefab");
-        RequireUnused(PrefabFolder + "/Projectiles/Fireball.prefab");
+        RequireUnused(ProjectilesFolder + "/EnergyOrb.prefab");
+        RequireUnused(ProjectilesFolder + "/Fireball.prefab");
 
         Sprite goblin = ImportSprite(goblinPath, 1.2f, true);
         Sprite shaman = ImportSprite(shamanPath, 1.2f, true);
         Sprite salamander = ImportSprite(salamanderPath, 0.7f, true);
         Sprite energyOrb = ImportSprite(energyOrbPath, 0.28f, false);
         Sprite fireball = ImportSprite(fireballPath, 0.22f, false);
-        EnsureFolder(PrefabFolder + "/Projectiles");
+        EnsureFolder(PrefabFolder);
+        EnsureFolder(ProjectilesFolder);
         EnsureFolder(DefinitionFolder);
         DefenseProjectile orbPrefab = CreateProjectile("EnergyOrb", energyOrb);
         DefenseProjectile firePrefab = CreateProjectile("Fireball", fireball);
@@ -388,7 +390,7 @@ public static class EnemyArchetypeSetup
             renderer.sprite = sprite;
             renderer.flipX = false;
             renderer.flipY = false;
-            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + "/Projectiles/" + name + ".prefab");
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, ProjectilesFolder + "/" + name + ".prefab");
             if (!saved) throw new InvalidOperationException("Could not save " + name + " projectile.");
             return saved.GetComponent<DefenseProjectile>();
         }

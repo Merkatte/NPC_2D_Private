@@ -22,7 +22,7 @@ public static class RoleToolAnimationSetup
         Require(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling &&
             !EditorApplication.isUpdating && !PrefabStageUtility.GetCurrentPrefabStage(),
             "Role tool pose authoring requires an idle Editor outside Play Mode and Prefab Mode.");
-        string[] paths = { "Assets/Prefab/InGame/NPCGirl.prefab", "Assets/Prefab/Defense/DefenseNPC.prefab" };
+        string[] paths = { "Assets/Prefab/NPC/NPCGirl.prefab", "Assets/Prefab/NPC/DefenseNPC.prefab" };
         var contents = new GameObject[paths.Length];
         var changed = new bool[paths.Length];
         try

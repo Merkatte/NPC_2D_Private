@@ -15,7 +15,7 @@ public static class BuilderCitizenSetup
     public const string HammerPath = "Assets/Art/Generated/builder-hammer.png";
     public const string StatPath = "Assets/Data/ScriptableObject/BuilderStatContext.asset";
     public const string CostPath = "Assets/Data/ScriptableObject/WanderActionCost.asset";
-    private const string WorkerPath = "Assets/Prefab/InGame/NPCGirl.prefab";
+    private const string WorkerPath = "Assets/Prefab/NPC/NPCGirl.prefab";
     private const string TownPath = "Assets/Prefab/InGame/TownHall.prefab";
     private const string PopupPath = "Assets/Prefab/UI/TownHallPopup.prefab";
     private const string EvidenceDirectory = ".harness-runs/builder-citizen-20260926";

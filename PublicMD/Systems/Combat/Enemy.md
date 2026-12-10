@@ -52,7 +52,7 @@ Enemy는 hunger·thirst·fatigue나 `DestinationDecider`, `DestinationDB`를 사
 
 ## Unity 배선과 검증 도구
 
-- `Assets/Prefab/InGame/Enemy.prefab`: `WorkerNPC`, animator-optional `NPCComponent`, `CombatTarget`, Friendly mask perception sensor.
+- `Assets/Prefab/NPC/Enemies/Enemy.prefab`: `WorkerNPC`, animator-optional `NPCComponent`, `CombatTarget`, Friendly mask perception sensor.
 - `Assets/TestOnly/TestEnemyRainSpawner.cs`: melee/ranged definition을 round-robin해 Enemy를 생성한다.
 - `Assets/TestOnly/CombatTestDummy.cs`: Enemy의 임시 Friendly target.
 - `Assets/Scenes/GuardTest.unity`: Guard와 Enemy 상호 전투 검증.

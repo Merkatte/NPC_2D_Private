@@ -12,16 +12,17 @@ public static class DepthOrderSetup
 {
     private const string ScenePath = "Assets/Scenes/DefenseTest.unity";
     private const string DefenseFolder = "Assets/Prefab/Defense/";
-    private const string CaravanPath = "Assets/Prefab/InGame/MerchantCaravan.prefab";
+    private const string NpcFolder = "Assets/Prefab/NPC/";
+    private const string CaravanPath = NpcFolder + "MerchantCaravan.prefab";
     // Both approved GuardPost visuals use the same centered 1254px sprite at 150 PPU and 0.4 scale.
     // Their root is the image center; the existing scene entrance is a distant patrol-area anchor.
     private const float GuardPostGroundYOffset = -1.672f;
     private static readonly string[] _prefabPaths =
     {
-        DefenseFolder + "DefenseNPC.prefab", DefenseFolder + "DefenseEnemy.prefab",
-        DefenseFolder + "Enemies/DefenseGoblinArcher.prefab",
-        DefenseFolder + "Enemies/DefenseShaman.prefab",
-        DefenseFolder + "Enemies/DefenseSalamander.prefab",
+        NpcFolder + "DefenseNPC.prefab", NpcFolder + "Enemies/DefenseEnemy.prefab",
+        NpcFolder + "Enemies/DefenseGoblinArcher.prefab",
+        NpcFolder + "Enemies/DefenseShaman.prefab",
+        NpcFolder + "Enemies/DefenseSalamander.prefab",
         DefenseFolder + "GuardPostDefense.prefab", DefenseFolder + "HouseDefense.prefab",
         DefenseFolder + "InnDefense.prefab", DefenseFolder + "RestaurantDefense.prefab",
         DefenseFolder + "SoilDefense.prefab", DefenseFolder + "WarehouseDefense.prefab",
@@ -201,7 +202,7 @@ public static class DepthOrderSetup
             path.Contains("DefenseGoblinArcher") || path.Contains("DefenseShaman") ? -0.6f :
             path.Contains("DefenseSalamander") ? -0.35f : 0f;
         if (apply) Group(root.transform, anchor, offset);
-        if (path == DefenseFolder + "DefenseNPC.prefab")
+        if (path == NpcFolder + "DefenseNPC.prefab")
         {
             Canvas panic = Child(root.transform, "DefensePanicSpeech").GetComponent<Canvas>();
             Require(panic && panic.renderMode == RenderMode.WorldSpace, "Expected existing world-space panic Canvas.");
