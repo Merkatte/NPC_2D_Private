@@ -1,5 +1,7 @@
 # Practical scene-work route
 
+> **Scene retirement — 2026-12-11:** The scene references `FarmerTest` · `GuardTest` below are historical. Those scenes have been deleted; their old commands and wiring instructions are not current executable steps. Only DefenseTest and TempleTransitionTest remain. Shared editing safeguards and retained code/assets still apply.
+
 Use this route for scoped work in `Assets/Scenes/FarmerTest.unity`,
 `Assets/Scenes/GuardTest.unity`, other explicitly assigned scenes and related prefabs.
 Do not create a new Harness Job tool or gameplay validator for every request.

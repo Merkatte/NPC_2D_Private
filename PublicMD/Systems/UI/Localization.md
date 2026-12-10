@@ -1,5 +1,8 @@
 # Localization
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` · `LocalizeTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 ## 목적과 책임 경계
 
 CSV 문구의 안정적인 key/ID 정의, 언어별 조회, Text/TMP 표시를 소유한다.
@@ -75,7 +78,7 @@ LocalizeText.Start / OnEnable(두 번째부터) / SetKey
 ## Unity 배선과 사용법
 
 `Assets/Data/ScriptableObject/LocalizeData.asset`의 `_csv`는 원본 CSV,
-`Assets/Scenes/LocalizeTest.unity`와 `Assets/Scenes/FarmerTest.unity`의 전용 루트 Manager `_data`는 이 SO를 참조한다.
+과거 `Assets/Scenes/LocalizeTest.unity`와 `Assets/Scenes/FarmerTest.unity`의 전용 루트 Manager `_data`는 이 SO를 참조했다. 두 씬은 2026-12-11 삭제되었으며 이 문장은 당시 배선 기록이다.
 Canvas 아래 Legacy Text/TMP Text의 LocalizeText는 각각 자신의 Text/TMP만 참조하고 같은 키 1001로 시작한다.
 CanvasScaler 기준은 1280×720이다. 수동 도구는 IMGUI 버튼으로 키 순환, TMP 활성 전환,
 runtime Text 복제, Manager 중복 제거와 임시 scene 전환/해제를 실행한다.
@@ -92,7 +95,7 @@ Editor 메뉴:
 
 - `Tools/Localization/Regenerate LocalizeKey`
 - `Tools/Localization/Run Edit Mode Checks` (순수 검사 + 실제 CSV 정합성 + SO 캐시)
-- `Tools/Localization/Build LocalizeTest Player` (검증 씬만, Windows x64 Development)
+- `Tools/Localization/Build LocalizeTest Player` (과거 검증 씬 전용, Windows x64 Development). 대상 LocalizeTest 씬이 삭제되어 현재 사용 절차에서 제외한다. 메뉴 코드는 이번 씬 정리에서 삭제하지 않았다.
 
 Player 경로는 `.harness-runs/localization-player/LocalizeTest.exe`이며 EditorBuildSettings를 바꾸지 않는다.
 현재 검증 증거는 `.harness-runs/localization-20260920/` 및 [PROGRESS](../../Status/PROGRESS.md)를 참조한다.

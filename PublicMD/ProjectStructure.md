@@ -73,6 +73,12 @@ NPCManager / WorkerPool          생성과 조립
 
 ## 4. 최상위 폴더 책임
 
+### 현재 유지하는 씬 — 2026-12-11
+
+- `Assets/Scenes/DefenseTest.unity`: 게임 작업·확인의 기본 씬이며 빌드 목록에 등록한다.
+- `Assets/Scenes/TempleTransitionTest.unity`: 신전→별자리 전환 시제품. TestOnly 상태로 유지하며 정식 게임 코드로 승격하지 않는다.
+- 사용 종료에 따라 BuildingTest, FarmerTest, GuardTest, LocalizeTest, TerrainTest, TileMapTest, HarnessTest와 URP2DSceneTemplate 씬을 삭제했다. URP 씬 템플릿 등록 에셋도 함께 제거했다. 과거 문서·Editor 도구·검사 프로필에 남은 해당 씬 경로는 폐기된 대상의 이력이며 현재 사용 가능한 씬을 뜻하지 않는다. 기존 코드·프리팹·아트는 이번 정리에서 삭제하지 않는다.
+
 | 경로 | 책임 |
 |---|---|
 | `Assets/Scripts/Actor` | scene에 존재하는 actor root, facility component와 scene 경로 서비스 |

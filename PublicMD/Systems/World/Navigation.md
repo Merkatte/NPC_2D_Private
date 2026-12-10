@@ -1,5 +1,8 @@
 # Navigation
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 ## 건축가 배회 위치 조회 — 2026-09-26
 
 `TilemapNavigation.TryGetRandomReachablePosition(start, random, out position)`은 초기화 시 캐시한 이동 가능 ground node 목록에서 주입된 `IRandomSource`로 최대 16개 후보를 추출한다. 현재 위치와 같은 후보를 제외하고 기존 `TryBuildPath`가 성공한 위치만 반환한다. 실패 시 position은 기본값이며 selector가 Idle로 대기한다. Disable 시 후보·임시 경로 cache도 지운다. `INavigationService` 계약과 기존 지역/출입구/차단 규칙은 유지한다. 동적 건물 배치에 따른 그리드 갱신은 추가하지 않았다. 소비자는 [Builder](../Settlement/Construction/Builder.md)다.

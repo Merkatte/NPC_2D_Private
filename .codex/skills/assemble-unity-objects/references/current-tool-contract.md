@@ -1,7 +1,9 @@
 # Legacy Harness Job Tool Contract
 
+> Scene retirement — 2026-12-11: FarmerTest, GuardTest and HarnessTest scenes have been deleted. Scene targets mentioned below remain only as historical contract examples. The HarnessTest component and legacy tool allowlists are retained; their presence does not mean the deleted scene still exists or should be recreated.
+
 This is the `harness-job` v1 adapter only, not the limit of Unity Editor work.
-For FarmerTest, GuardTest, production prefabs and sprite import use
+For current scenes, production prefabs and sprite import use
 [editor-workflow.md](editor-workflow.md). Keep these legacy allowlists unchanged.
 
 This reference records the implemented adapter boundary. Re-read the linked source and schema when they change.

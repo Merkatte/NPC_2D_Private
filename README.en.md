@@ -46,14 +46,22 @@ Code and wiring exist for these features; play and visual verification across ev
 | Scene | Purpose |
 |---|---|
 | [DefenseTest](Assets/Scenes/DefenseTest.unity) | Construction/housing settlement extended with walls, soldiers, raid waves, and events |
-| [BuildingTest](Assets/Scenes/BuildingTest.unity) | Designated plots, builder work, resources, housing assignment, and upgrades |
-| [FarmerTest](Assets/Scenes/FarmerTest.unity) | Farmer decisions, needs, seed selection, production, and hauling |
-| [GuardTest](Assets/Scenes/GuardTest.unity) | Basic guard/enemy combat |
-| [LocalizeTest](Assets/Scenes/LocalizeTest.unity) | CSV localization with Text/TMP displays |
+| [TempleTransitionTest](Assets/Scenes/TempleTransitionTest.unity) | Standalone TestOnly prototype: click a temporary building to enter the constellation sky and return. Production promotion is deferred |
 
-Start with `DefenseTest` to explore multiple connected systems, or `FarmerTest` for the basic farming flow. The current [Build Settings](ProjectSettings/EditorBuildSettings.asset) register `FarmerTest`.
+Start with `DefenseTest` to explore multiple connected systems. The current [Build Settings](ProjectSettings/EditorBuildSettings.asset) register `DefenseTest`. Open the temple prototype on its own to try the transition.
 
-In `FarmerTest` and `BuildingTest`, arrow keys move the camera and the mouse wheel zooms. Clicking wired facilities or plots opens their popups. Wheel input over UI is reserved for UI scrolling.
+### Historical test scenes — now deleted
+
+On 2026-12-11, BuildingTest, FarmerTest, GuardTest, LocalizeTest, TerrainTest, TileMapTest, HarnessTest, URP2DSceneTemplate and the Lit2DSceneTemplate registration asset were deleted. The following descriptions preserve their former uses; these scenes are no longer available to run.
+
+| Deleted scene | Former purpose |
+|---|---|
+| `BuildingTest` | Designated plots, builder work, resources, housing assignment, and upgrades |
+| `FarmerTest` | Farmer decisions, needs, seed selection, production, and hauling |
+| `GuardTest` | Basic guard/enemy combat |
+| `LocalizeTest` | CSV localization with Text/TMP displays |
+
+In the former `FarmerTest` and `BuildingTest`, arrow keys moved the camera and the mouse wheel zoomed. Clicking wired facilities or plots opened their popups; wheel input over UI scrolled the UI. The former default build scene was `FarmerTest`.
 
 ## UI Refresh
 

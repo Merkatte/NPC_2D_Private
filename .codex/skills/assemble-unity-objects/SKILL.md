@@ -1,9 +1,11 @@
 ---
 name: assemble-unity-objects
-description: Edit scoped Unity scenes and prefabs, including FarmerTest and GuardTest, through bounded YAML edits or Unity Editor tools/scripts. Use for object composition, components, serialized references and sprite import; not gameplay code authoring or image generation.
+description: Edit scoped Unity scenes and prefabs through bounded YAML edits or Unity Editor tools/scripts. Use for object composition, components, serialized references and sprite import; not gameplay code authoring or image generation.
 ---
 
 # Assemble Unity Objects
+
+> Scene retirement — 2026-12-11: FarmerTest and GuardTest below are historical examples; both scenes have been deleted. Only DefenseTest and TempleTransitionTest remain. Preserve the former examples as history, not executable targets or authority to recreate them. Role boundaries and safeguards still apply.
 
 Produce a scoped Unity asset candidate, not final acceptance. Ordinary work permits
 small `.unity`/`.prefab` YAML edits under SceneWork.md; this does not authorize direct
@@ -19,7 +21,7 @@ helper only within your asset scope.
 **Ordinary scene work (default):** read
 [references/editor-workflow.md](references/editor-workflow.md). Use the available
 bounded YAML route or Unity Editor tools for the exact assigned scene/prefab paths. FarmerTest and GuardTest
-are supported work targets, not a blanket grant to edit every scene. This route is
+were former work targets and are now deleted; those examples never granted access to every scene. This route is
 not a Harness Job and must not be passed to the legacy v1 `verify-scope` contract.
 Follow the editor-workflow reference and return its concise report; the legacy
 sections below do not apply. The root delegates this role to a separate worker,

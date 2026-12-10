@@ -1,5 +1,7 @@
 # Practical Unity scene/prefab work
 
+> Scene retirement — 2026-12-11: FarmerTest, GuardTest and HarnessTest have been deleted. Any references below to those scenes are historical examples, not current executable targets. Only DefenseTest and TempleTransitionTest remain. Existing role, scope and unsaved-work safeguards are unchanged.
+
 Read `Tools/NpcHarness/SceneWork.md` for the shared scope and evidence contract.
 Apply `../../orchestrate-unity-work/references/worker-coordination.md`: work only
 as the assembly worker with fresh role context and exclusive asset paths. Root

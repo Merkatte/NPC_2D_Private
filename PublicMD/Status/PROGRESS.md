@@ -1,3 +1,21 @@
+# 미사용 씬 정리 — 2026-12-11
+
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` · `GuardTest` · `BuildingTest` · `LocalizeTest` · `TerrainTest` · `TileMapTest` · `HarnessTest` · `URP2DSceneTemplate` · `Lit2DSceneTemplate` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
+- 사용자 요청으로 DefenseTest와 TempleTransitionTest만 남겼다. BuildingTest·FarmerTest·GuardTest·LocalizeTest·TerrainTest·TileMapTest·HarnessTest·URP2DSceneTemplate 및 각 meta, 연결된 Lit2DSceneTemplate 등록 에셋을 삭제했다.
+- 빌드 목록의 폐기된 FarmerTest는 DefenseTest로 교체했다. TempleTransitionTest는 계속 TestOnly 시제품이며 빌드에 등록하지 않았다. 기존 코드·프리팹·아트와 두 유지 씬의 내용은 보존했다.
+- 배선 담당 `scene_cleanup_assembly` 실행 후 루트가 실제 삭제 범위, 남은 씬 2개, 빌드 경로/GUID 및 삭제 씬의 GUID 참조 부재를 확인했다. 두 보존 씬/meta의 작업 전후 바이트 일치, `git diff --check` 통과. 새 C# 없음. Unity 삭제 후 import/load·실행은 미검증이다. 작업 기록: `.harness-runs/scene-cleanup-20261211/work-record.md`.
+- 후속 문서 정리: 관련 기능 문서·계획서·과거 검사/세션 기록에 `2026-12-11 현재 삭제됨`을 명시하고 기존 설명은 과거 이력으로 보존했다. 한국어/영어 README는 현재 실행 가능한 두 씬과 삭제된 씬의 과거 용도를 분리했다. 작업 스킬·하네스 안내의 옛 씬 예시도 현재 실행 대상으로 오인하지 않도록 표시했다. 문서 삭제나 과거 검사 결과의 소급 변경은 하지 않았다.
+
+# 신전→별자리 전환 체험 씬 — 2026-12-11
+
+- 사용자 평가: “꽤 좋은 것 같습니다.” 현재 전환 시안에 대한 전반적인 반응은 긍정적이다. 다만 **정식 게임 코드로의 승격은 보류하고 TestOnly 시제품으로 유지**한다는 명시 요청이 있었다. 이 평가는 세부 연출·아트·게임 규칙의 최종 확정이나 개별 QA 항목의 통과를 뜻하지 않는다. 정식 적용은 이후 별도 논의한다.
+- 체험 위치: `Assets/Scenes/TempleTransitionTest.unity`. 이 씬만 열고 Play한 뒤 중앙 임시 건물을 클릭한다. 기도 빛과 함께 마을이 아래로 내려가고 별하늘로 전환된다. 별자리에 마우스를 올리면 빛이 강조되고, 화면 가장자리에서는 중앙에서 제한된 거리만큼 시선이 이동한다. 오른쪽 아래 `마을로 돌아가기`로 복귀한다.
+- 전환 시간 기본값은 1.8초이며 `Temple Transition Demo` 오브젝트의 `TempleTransitionDemo → Transition Duration`에서 조절한다. 기존 시청 그림을 임시 건물로 사용했다. 별자리 여섯 개와 활성/부분 활성/비활성 표시는 예시이며, 공양·축복·파편 수집·노드 해금 규칙과 최종 신전 외형은 미확정이다.
+- 새 TestOnly runtime과 Editor 조립 도구, 독립 씬만 추가했다. 기존 게임 씬·게임 규칙·Build Settings는 변경하지 않는다. 씬이 이미 생성되어 있으므로 `Tools/NPC/Create Temple Transition Demo` 메뉴를 다시 실행할 필요 없다. 한글은 운영체제에 설치된 지원 글꼴을 사용한다.
+- Unity native 새로고침에서 runtime/Editor 컴파일 성공, 새 씬 저장·임포트 및 직렬화 참조 확인, 독립 `temple_transition_review` **Approve**(지적 없음). CLI 연결 실패는 별도 실패 기록으로 남겼다. 작업 기록과 원본 로그는 `.harness-runs/temple-transition-20261211/`에 있다. 실제 플레이의 입력·전환 감각·가독성은 미검증인 사람 확인 항목이며 자동 Play/게임 화면 검증은 수행하지 않았다.
+
 # 직업별 도구 자세·검병 손잡이 회전 — 2026-12-06
 
 - 승인 계획 구현 완료. NPCComponent 역할 설정에 위치·각도·grip 보정을 추가하고, NPCGirl/DefenseNPC의 기존 Tool 아래 RolePose/SwordMotion/ToolVisual을 분리했다. 검병은 허리 옆 손 위치에서 손잡이를 축으로 베며, 기존 농부·망치·활 및 피해 시간은 유지한다. 캐릭터 손·팔 그림은 변경하지 않았다.

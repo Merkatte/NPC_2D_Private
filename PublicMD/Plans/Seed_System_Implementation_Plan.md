@@ -1,5 +1,8 @@
 # Seed System Implementation Plan
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 > 상태: Seed Phase 1 completed, Seed Phase 2 전체 시각 회귀는 별도, 심기 연결 구현·기본 Play 확인(2026-09-22) / 독립 리뷰 요청
 > 작성일: 2026-08-29
 > 상위 roadmap: `PublicMD/PLAN.md`

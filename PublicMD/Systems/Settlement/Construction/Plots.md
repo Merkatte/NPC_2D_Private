@@ -1,5 +1,8 @@
 # Construction Plots
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `BuildingTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 ## 책임과 흐름
 
 BuildingPlot은 씬 부지와 상태 변경 진입점, ConstructionState는 해당 공사의 runtime 상태, registry는 부지 후보와 신청 순서를 소유한다. selector가 공사를 고르고 예약하며 provider는 작업 요청을 검증한다. 검증 상태는 PROGRESS를 따른다.

@@ -1,5 +1,8 @@
 # 건물 건설 — 확정 기획과 구조 논의 컨텍스트
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` · `BuildingTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 > 기록일: 2026-09-27
 > 상태: 게임 규칙·구조 확정 후 [상세 구현 계획](Building_Construction_Implementation_Plan.md)을 Plan Mode에서 승인했고 2026-09-27 구현에 착수했다. 구현 완료 기록은 아니다.
 > 이 문서는 이번 건설 대화의 확정 규칙과 보류 사항을 소유한다. 현재 구현은 [Builder](../Systems/Settlement/Construction/Builder.md)를 따른다.

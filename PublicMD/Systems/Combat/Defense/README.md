@@ -1,6 +1,9 @@
 # Defense
 
-DefenseTest의 성벽 방어 확장은 기존 NPC queue·stat·navigation·시설 transaction 위에 선택적으로 연결한다. 기존 BuildingTest와 GuardTest는 기존 selector와 자산을 유지한다.
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `GuardTest` · `BuildingTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
+DefenseTest의 성벽 방어 확장은 기존 NPC queue·stat·navigation·시설 transaction 위에 선택적으로 연결한다. 당시 BuildingTest와 GuardTest는 기존 selector와 자산을 유지했으나, 두 씬은 2026-12-11 삭제되었다.
 
 | 변경 | 먼저 읽을 leaf |
 |---|---|

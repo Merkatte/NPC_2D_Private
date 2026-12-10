@@ -46,14 +46,22 @@ Project N은 주민들이 스스로 판단하고 일하는 작은 마을을 운�
 | 씬 | 용도 |
 |---|---|
 | [DefenseTest](Assets/Scenes/DefenseTest.unity) | 건설·주거 기반 마을에 성벽·병사·습격 웨이브·이벤트를 연결한 방어 씬 |
-| [BuildingTest](Assets/Scenes/BuildingTest.unity) | 지정 부지 건설, 건축가 작업, 자원과 주택·입주·업그레이드 |
-| [FarmerTest](Assets/Scenes/FarmerTest.unity) | 농부의 판단·생활·씨앗 선택·생산·운반 흐름 |
-| [GuardTest](Assets/Scenes/GuardTest.unity) | 경비병·적의 기본 전투 확인 |
-| [LocalizeTest](Assets/Scenes/LocalizeTest.unity) | CSV 문구와 Text/TMP 지역화 표시 확인 |
+| [TempleTransitionTest](Assets/Scenes/TempleTransitionTest.unity) | 임시 건물 클릭→별하늘 전환·복귀를 체험하는 TestOnly 시제품. 정식 게임 코드 승격 보류 |
 
-여러 기능을 함께 살펴보려면 `DefenseTest`, 농부의 기본 흐름부터 보려면 `FarmerTest`에서 시작할 수 있습니다. 현재 [Build Settings](ProjectSettings/EditorBuildSettings.asset)에 등록된 씬은 `FarmerTest`입니다.
+여러 기능을 함께 살펴보려면 `DefenseTest`에서 시작합니다. 현재 [Build Settings](ProjectSettings/EditorBuildSettings.asset)에 등록된 씬도 `DefenseTest`입니다. 신전 시제품은 씬을 단독으로 열어 체험합니다.
 
-`FarmerTest`와 `BuildingTest`에서는 방향키로 카메라를 이동하고 마우스 휠로 확대·축소합니다. 연결된 시설·부지를 클릭하면 해당 팝업이 열립니다. 팝업 위의 휠은 UI 스크롤에 사용됩니다.
+### 과거 테스트 씬 기록 — 현재 삭제됨
+
+2026-12-11에 BuildingTest·FarmerTest·GuardTest·LocalizeTest·TerrainTest·TileMapTest·HarnessTest·URP2DSceneTemplate 씬과 Lit2DSceneTemplate 등록 에셋을 삭제했습니다. 아래는 당시 용도와 조작 기록이며 현재 실행 가능한 씬 안내가 아닙니다.
+
+| 삭제된 씬 | 과거 용도 |
+|---|---|
+| `BuildingTest` | 지정 부지 건설, 건축가 작업, 자원과 주택·입주·업그레이드 |
+| `FarmerTest` | 농부의 판단·생활·씨앗 선택·생산·운반 흐름 |
+| `GuardTest` | 경비병·적의 기본 전투 확인 |
+| `LocalizeTest` | CSV 문구와 Text/TMP 지역화 표시 확인 |
+
+당시 `FarmerTest`와 `BuildingTest`에서는 방향키로 카메라를 이동하고 마우스 휠로 확대·축소했습니다. 연결된 시설·부지를 클릭하면 팝업이 열렸고 팝업 위의 휠은 UI 스크롤에 사용됐습니다. 과거 기본 빌드 씬은 `FarmerTest`였습니다.
 
 ## UI 개선 진행
 

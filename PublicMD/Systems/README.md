@@ -2,6 +2,8 @@
 
 `Systems`는 기능별 현재 구현을 기록하고 관련 없는 코드 탐색을 줄이는 작업 지도다.
 
+> 2026-12-11 씬 정리: 현재 씬은 DefenseTest와 TempleTransitionTest 두 개다. 하위 문서의 FarmerTest·GuardTest·BuildingTest·LocalizeTest·TerrainTest·TileMapTest 배선 설명은 삭제된 씬의 과거 구성으로 읽는다. 해당 설명이 DefenseTest에 그대로 적용된다는 뜻은 아니다. 현재 씬 목록과 폐기 범위는 [ProjectStructure](../ProjectStructure.md#현재-유지하는-씬--2026-12-11)를 따른다.
+
 ## 읽기 원칙
 
 1. `ProjectStructure.md`에서 작업에 해당하는 기능 문서를 선택한다.

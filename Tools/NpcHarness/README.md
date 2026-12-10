@@ -13,7 +13,14 @@
 독립 리뷰의 실제 결과를 확인해야 완료됩니다. 세부 규칙은
 [Worker Coordination](../../.codex/skills/orchestrate-unity-work/references/worker-coordination.md)을 따릅니다.
 
-## FarmerTest·GuardTest에서 일반 작업하기
+## 현재 씬과 과거 검사 대상
+
+2026-12-11 사용자 요청으로 DefenseTest와 TempleTransitionTest 이외의 씬은 삭제했다.
+아래 HarnessTest·FarmerTest·GuardTest 등을 대상으로 한 기존 profile/job/예시는
+과거 fixture 계약 기록이며, 현재 체크아웃에서 해당 씬을 요구하는 명령은 실행할 수 없다.
+이들을 DefenseTest로 단순 치환하지 않는다. 검증 코드와 프로필 자체는 이번 씬 정리에서 변경하지 않았다.
+
+## 유지 중인 씬에서 일반 작업하기
 
 [SceneWork.md](SceneWork.md)에 따라 일반 작업은 원본 프로젝트에서 직접 수행합니다.
 여러 씬·프리팹의 대규모 일괄 변환처럼 영향이 큰 작업만 격리 복사본을 사용합니다.

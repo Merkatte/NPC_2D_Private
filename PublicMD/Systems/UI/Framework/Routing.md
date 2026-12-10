@@ -1,5 +1,8 @@
 # UI Routing
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 ## 목적과 책임 경계
 
 popup·hover category registry와 표시 상태, 공통 BackBG의 표시와 닫기 의도 전달을 조정한다. world 입력 감지와 domain transaction은 소유하지 않는다.

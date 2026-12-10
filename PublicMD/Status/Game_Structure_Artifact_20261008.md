@@ -1,5 +1,8 @@
 # 게임 구조 아티팩트 (2026-10-08 조사)
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `FarmerTest` · `GuardTest` · `BuildingTest` · `LocalizeTest` · `TileMapTest` · `HarnessTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 > 조사 기준 commit: `659dddcbf281eefa5b1d4d7dce814cb2fc20cfd8` (2026-10-06 21:34:26 +0900, `main` HEAD)
 > 작성: Claude, 사용자 요청에 따른 1회성 구조 조사 문서. 구현/인수 리뷰 작업과 분리된 산출물이다.
 > 방법론: `PublicMD/ProjectStructure.md`의 기능 문서 라우팅표를 따라 관련 `PublicMD/Systems/**` 문서 전체(및 Game_Plan/PLAN/SPEC 발췌)를 읽고, 각 주장을 실제 `Assets/Scripts/**`, `Assets/Data/**`, `Assets/Scenes/**`의 존재 여부·grep 결과로 대조했다. 문서 서술과 코드가 다르면 코드를 현재 사실로 적었다.

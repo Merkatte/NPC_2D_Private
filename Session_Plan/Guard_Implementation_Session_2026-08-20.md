@@ -1,5 +1,8 @@
 # Stat/Cost 분리 세션 파일 목록 (2026-08-20)
 
+> **씬 삭제 상태 — 2026-12-11:** 본문의 `GuardTest` 씬·템플릿 관련 설명은 **과거 기록**이다. 해당 씬·템플릿은 현재 삭제되었으며, 이를 대상으로 한 실행·배선·검증 절차는 현재 사용 절차가 아니다. 현재 유지하는 씬은 DefenseTest와 TempleTransitionTest뿐이다.
+> 당시 계획·구성·검사 결과는 이력으로 보존한다. 관련 코드·프리팹·기능 자체가 삭제되었거나 동일한 배선이 DefenseTest로 이관되었다는 뜻은 아니다.
+
 > 목적: `PublicMD/Code_Evaluation_Result.md`(Codex, 2026-08-20)의 stat/cost 책임 경계 리뷰를 Opus Plan Mode로 계획하고 구현한 작업에서 손댄 스크립트를 한눈에 보기 위한 세션 메모입니다.
 >
 > 이 파일은 `PublicMD/ProjectStructure.md`/`CodeConvention.md`/`ARCHITECTURE.md`가 아닌 일회성 세션 기록입니다. 구현 요약과 후속 배선 작업은 `PublicMD/PROGRESS.md`의 IMP-026 항목을 참고하세요. 계획 원문은 세션 종료 시 `C:\Users\Merkatte\.claude\plans\purring-waddling-rainbow.md`에 있었습니다(Claude Code plan 파일, 저장소 밖).
